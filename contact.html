@@ -27,8 +27,10 @@
 <link rel="icon" href="assets/images/favicon.webp" type="image/webp">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@500;600;700&family=Manrope:wght@400;500;600;700;800&family=IBM+Plex+Mono:wght@400;500&display=swap">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@600;700&family=Manrope:wght@400;600;700&display=swap" media="print" onload="this.media='all'">
+<noscript><link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@600;700&family=Manrope:wght@400;600;700&display=swap"></noscript>
 <meta name="theme-color" content="#003366">
+<link rel="preload" as="image" href="assets/images/logo-80.webp" type="image/webp" fetchpriority="high">
 <link rel="stylesheet" href="assets/style.css">
 <script type="application/ld+json">
 {
@@ -50,19 +52,20 @@
 </script>
 </head>
 <body>
+<a class="skip-link" href="#main"><span data-sw>Ruka hadi maudhui</span><span data-en>Skip to content</span></a>
 
  <!-- ===== HEADER ===== -->
   <header class="site-header">
   <div class="header-inner">
     <a href="index.html" class="brand">
-      <img src="assets/images/logo.webp" alt="DamyGaso Tech Solutions Limited logo" width="38" height="38">
+      <img src="assets/images/logo-80.webp" alt="DamyGaso Tech Solutions Limited logo" width="40" height="40" fetchpriority="high" decoding="async">
       <div class="brand-text">
         <span class="brand-word">DAMYGASO TECH SOLUTIONS</span>
         <span class="brand-slogan">ELEVATING TECH BEYOND LIMITS</span>
       </div>
     </a>
 
-    <nav class="nav-desktop">
+    <nav class="nav-desktop" aria-label="Main navigation">
       <ul>
         <li class="has-dropdown"><a href="index.html" aria-haspopup="true" aria-expanded="false"><span data-sw>Nyumbani</span><span data-en>Home</span><svg class="caret" width="10" height="10" viewBox="0 0 12 12" aria-hidden="true"><path d="M2 4l4 4 4-4" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg></a>
           <ul class="dropdown"><li><a href="index.html#about-us"><span data-sw>Sisi ni Nani</span><span data-en>Who We Are</span></a></li><li><a href="index.html#core-services"><span data-sw>Huduma Zetu Kuu</span><span data-en>Core Services</span></a></li><li><a href="index.html#ecosystem"><span data-sw>Mfumo wa Kidijitali</span><span data-en>Digital Ecosystem</span></a></li><li><a href="index.html#why-us"><span data-sw>Kwa Nini Sisi</span><span data-en>Why Partner With Us</span></a></li><li><a href="index.html#approach"><span data-sw>Mchakato Wetu</span><span data-en>Our Approach</span></a></li><li><a href="index.html#track-record"><span data-sw>Uzoefu Wetu</span><span data-en>Track Record</span></a></li><li><a href="index.html#testimonials"><span data-sw>Wateja Wanasemaje</span><span data-en>What Clients Say</span></a></li><li><a href="index.html#faqs"><span data-sw>Maswali ya Kawaida</span><span data-en>FAQs</span></a></li></ul>
@@ -84,13 +87,13 @@
         </li>
       </ul>
 
-      <div class="lang-toggle-desktop">
-        <button data-lang-btn="sw" class="lang-btn active">SW</button>
-        <button data-lang-btn="en" class="lang-btn">EN</button>
+      <div class="lang-toggle-desktop" role="group" aria-label="Language / Lugha">
+        <button type="button" data-lang-btn="sw" class="lang-btn active" aria-label="Kiswahili" lang="sw">SW</button>
+        <button type="button" data-lang-btn="en" class="lang-btn" aria-label="English" lang="en">EN</button>
       </div>
     </nav>
 
-    <button class="hamburger" aria-label="Fungua menyu">
+    <button type="button" class="hamburger" aria-label="Fungua menyu" aria-expanded="false" aria-controls="offcanvas">
       <span></span>
       <span></span>
       <span></span>
@@ -100,14 +103,14 @@
 
 
 <!-- ===== OFFCANVAS MENU ===== -->
-<div class="offcanvas-backdrop"></div>
-<aside class="offcanvas">
+<div class="offcanvas-backdrop" aria-hidden="true"></div>
+<aside class="offcanvas" id="offcanvas" role="dialog" aria-modal="true" aria-label="Menu">
   <div class="offcanvas-top">
-    <img src="assets/images/logo-white.webp" alt="DamyGaso Tech" width="34" height="34" style="height:34px">
-    <button class="offcanvas-close" aria-label="Funga menyu">&times;</button>
+    <img src="assets/images/logo-white-80.webp" alt="DamyGaso Tech" width="34" height="34" loading="lazy" decoding="async" style="height:34px">
+    <button type="button" class="offcanvas-close" aria-label="Funga menyu"><span aria-hidden="true">&times;</span></button>
   </div>
 
-  <nav>
+  <nav aria-label="Mobile navigation">
     <ul>
       <li><a href="index.html"><span data-sw>Nyumbani</span><span data-en>Home</span></a></li>
       <li><a href="services.html"><span data-sw>Huduma Zetu</span><span data-en>Our Services</span></a></li>
@@ -122,8 +125,8 @@
 
   <div class="offcanvas-actions">
     <div class="lang-slider" role="group" aria-label="Language / Lugha">
-      <button type="button" data-lang-btn="sw" class="lang-btn active">SW</button>
-      <button type="button" data-lang-btn="en" class="lang-btn">EN</button>
+      <button type="button" data-lang-btn="sw" class="lang-btn active" aria-label="Kiswahili" lang="sw">SW</button>
+      <button type="button" data-lang-btn="en" class="lang-btn" aria-label="English" lang="en">EN</button>
     </div>
   </div>
 
@@ -139,7 +142,7 @@
   </div>
 </aside>
 
-<main>
+<main id="main" tabindex="-1">
 <section class="page-hero" style="--hero-img:url('images/contact.webp')">
   <div class="container">
     <p class="eyebrow" data-sw>WASILIANA NASI</p>
@@ -177,7 +180,7 @@
         <span data-en>Thank you! WhatsApp has opened with your message ready. Press "Send" to deliver it.</span>
       </div>
       <h3 data-sw>Tuma Ujumbe</h3><h3 data-en>Send a Message</h3>
-      <form id="contact-form">
+      <form id="contact-form" data-demo-form>
         <div class="field"><label for="cf-name" data-sw>Jina Kamili</label><label for="cf-name" data-en>Full Name</label>
           <input id="cf-name" type="text" name="name" required autocomplete="name" placeholder="Jina lako"></div>
         <div class="field"><label for="cf-phone" data-sw>Namba ya Simu</label><label for="cf-phone" data-en>Phone Number</label>
@@ -239,7 +242,7 @@
     <div class="footer-grid">
       <div class="footer-brand">
         <div class="brand" style="margin-bottom:14px;">
-          <img src="assets/images/logo-white.webp" alt="DamyGaso Tech" width="38" height="38" style="height:38px;">
+          <img src="assets/images/logo-white-80.webp" alt="DamyGaso Tech" width="38" height="38" loading="lazy" decoding="async" style="height:38px;">
           <span class="brand-word">DAMYGASO TECH</span>
         </div>
         <p data-sw>DamyGaso Tech Solutions Limited — Technology, Digital Commerce &amp; Enterprise Solutions, Tanzania nzima.</p>
@@ -308,7 +311,7 @@
 </a>
 
 
-<script src="assets/script.js"></script>
+<script src="assets/script.js" defer></script>
 <script>document.getElementById('year').textContent = new Date().getFullYear();</script>
 <script>
 (function(){

@@ -31,8 +31,10 @@
 <link rel="apple-touch-icon" href="assets/images/logo-180.webp">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@500;600;700&family=Manrope:wght@400;500;600;700;800&family=IBM+Plex+Mono:wght@400;500&display=swap">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@600;700&family=Manrope:wght@400;600;700&display=swap" media="print" onload="this.media='all'">
+<noscript><link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@600;700&family=Manrope:wght@400;600;700&display=swap"></noscript>
 <meta name="theme-color" content="#003366">
+<link rel="preload" as="image" href="assets/images/logo-80.webp" type="image/webp" fetchpriority="high">
 <link rel="stylesheet" href="assets/style.css">
 <script type="application/ld+json">
 {
@@ -91,19 +93,20 @@
 </style>
 </head>
 <body>
+<a class="skip-link" href="#main"><span data-sw>Ruka hadi maudhui</span><span data-en>Skip to content</span></a>
 
   <!-- ===== HEADER ===== -->
   <header class="site-header">
   <div class="header-inner">
     <a href="index.html" class="brand">
-      <img src="assets/images/logo.webp" alt="DamyGaso Tech Solutions Limited logo" width="38" height="38">
+      <img src="assets/images/logo-80.webp" alt="DamyGaso Tech Solutions Limited logo" width="40" height="40" fetchpriority="high" decoding="async">
       <div class="brand-text">
         <span class="brand-word">DAMYGASO TECH SOLUTIONS</span>
         <span class="brand-slogan">ELEVATING TECH BEYOND LIMITS</span>
       </div>
     </a>
 
-    <nav class="nav-desktop">
+    <nav class="nav-desktop" aria-label="Main navigation">
       <ul>
         <li class="has-dropdown"><a href="index.html" class="active" aria-haspopup="true" aria-expanded="false"><span data-sw>Nyumbani</span><span data-en>Home</span><svg class="caret" width="10" height="10" viewBox="0 0 12 12" aria-hidden="true"><path d="M2 4l4 4 4-4" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg></a>
           <ul class="dropdown"><li><a href="index.html#about-us"><span data-sw>Sisi ni Nani</span><span data-en>Who We Are</span></a></li><li><a href="index.html#core-services"><span data-sw>Huduma Zetu Kuu</span><span data-en>Core Services</span></a></li><li><a href="index.html#ecosystem"><span data-sw>Mfumo wa Kidijitali</span><span data-en>Digital Ecosystem</span></a></li><li><a href="index.html#why-us"><span data-sw>Kwa Nini Sisi</span><span data-en>Why Partner With Us</span></a></li><li><a href="index.html#approach"><span data-sw>Mchakato Wetu</span><span data-en>Our Approach</span></a></li><li><a href="index.html#track-record"><span data-sw>Uzoefu Wetu</span><span data-en>Track Record</span></a></li><li><a href="index.html#testimonials"><span data-sw>Wateja Wanasemaje</span><span data-en>What Clients Say</span></a></li><li><a href="index.html#faqs"><span data-sw>Maswali ya Kawaida</span><span data-en>FAQs</span></a></li></ul>
@@ -126,13 +129,13 @@
       </ul>
 
       <!-- Kitufe cha lugha kwa ajili ya Laptop -->
-      <div class="lang-toggle-desktop">
-        <button data-lang-btn="sw" class="lang-btn active">SW</button>
-        <button data-lang-btn="en" class="lang-btn">EN</button>
+      <div class="lang-toggle-desktop" role="group" aria-label="Language / Lugha">
+        <button type="button" data-lang-btn="sw" class="lang-btn active" aria-label="Kiswahili" lang="sw">SW</button>
+        <button type="button" data-lang-btn="en" class="lang-btn" aria-label="English" lang="en">EN</button>
       </div>
     </nav>
 
-    <button class="hamburger" aria-label="Fungua menyu">
+    <button type="button" class="hamburger" aria-label="Fungua menyu" aria-expanded="false" aria-controls="offcanvas">
       <span></span>
       <span></span>
       <span></span>
@@ -142,14 +145,14 @@
 
 
 <!-- ===== OFFCANVAS MENU ===== -->
-<div class="offcanvas-backdrop"></div>
-<aside class="offcanvas">
+<div class="offcanvas-backdrop" aria-hidden="true"></div>
+<aside class="offcanvas" id="offcanvas" role="dialog" aria-modal="true" aria-label="Menu">
   <div class="offcanvas-top">
-    <img src="assets/images/logo-white.webp" alt="DamyGaso Tech" width="34" height="34" style="height:34px">
-    <button class="offcanvas-close" aria-label="Funga menyu">&times;</button>
+    <img src="assets/images/logo-white-80.webp" alt="DamyGaso Tech" width="34" height="34" loading="lazy" decoding="async" style="height:34px">
+    <button type="button" class="offcanvas-close" aria-label="Funga menyu"><span aria-hidden="true">&times;</span></button>
   </div>
 
-  <nav>
+  <nav aria-label="Mobile navigation">
     <ul>
       <li><a href="index.html"><span data-sw>Nyumbani</span><span data-en>Home</span></a></li>
       <li><a href="services.html"><span data-sw>Huduma Zetu</span><span data-en> Our Services</span></a></li>
@@ -164,8 +167,8 @@
 
   <div class="offcanvas-actions">
     <div class="lang-slider" role="group" aria-label="Language / Lugha">
-      <button type="button" data-lang-btn="sw" class="lang-btn active">SW</button>
-      <button type="button" data-lang-btn="en" class="lang-btn">EN</button>
+      <button type="button" data-lang-btn="sw" class="lang-btn active" aria-label="Kiswahili" lang="sw">SW</button>
+      <button type="button" data-lang-btn="en" class="lang-btn" aria-label="English" lang="en">EN</button>
     </div>
   </div>
 
@@ -182,6 +185,7 @@
 </aside>
 
 
+<main id="main" tabindex="-1">
 <!-- ===== HERO ===== -->
 <section class="hero">
   <svg class="signal-path" viewBox="0 0 800 500" preserveAspectRatio="none" aria-hidden="true">
@@ -302,7 +306,7 @@
 
       <div class="card reveal">
         <div class="pillar-card-img">
-          <img src="./assets/images/sokomkononi.webp" alt="Web, Mobile App & Custom Software - DamyGaso Tech" loading="lazy" decoding="async">
+          <img src="assets/images/sokomkononi-800.webp" srcset="assets/images/sokomkononi-400.webp 400w, assets/images/sokomkononi-800.webp 800w" sizes="(max-width:719px) 92vw, 400px" width="800" height="450" alt="Web, Mobile App & Custom Software - DamyGaso Tech" loading="lazy" decoding="async">
         </div>
         <h3 data-sw>Web, Mobile App &amp; Custom Software</h3>
         <h3 data-en>Web, Mobile App &amp; Custom Software</h3>
@@ -573,42 +577,42 @@
     </div>
 
     <div class="faq-item is-open">
-      <button class="faq-q"><span data-sw>Mnachukua muda gani kukamilisha tovuti?</span><span data-en>How long does a website take to complete?</span><span class="plus">+</span></button>
+      <button type="button" class="faq-q"><span data-sw>Mnachukua muda gani kukamilisha tovuti?</span><span data-en>How long does a website take to complete?</span><span class="plus">+</span></button>
       <div class="faq-a">
         <p data-sw>Tovuti ya kampuni ya kawaida huchukua siku 5–10 za kazi, kutegemea na maudhui unayotupatia. E-commerce, marketplaces na apps huchukua muda zaidi.</p>
         <p data-en>A standard company website takes about 5–10 working days, depending on how quickly content is provided. E-commerce, marketplaces and apps take longer.</p>
       </div>
     </div>
     <div class="faq-item">
-      <button class="faq-q"><span data-sw>Je, hosting na domain vinajumuishwa?</span><span data-en>Are hosting and domain included?</span><span class="plus">+</span></button>
+      <button type="button" class="faq-q"><span data-sw>Je, hosting na domain vinajumuishwa?</span><span data-en>Are hosting and domain included?</span><span class="plus">+</span></button>
       <div class="faq-a">
         <p data-sw>Ndiyo — kila mradi wa website unakuja na mwaka mmoja wa hosting na domain, pamoja na mwaka mmoja wa maintenance bila malipo. Kuanzia mwaka wa pili kuna uhuishaji wa kila mwaka; angalia bei kwenye ukurasa wa Huduma.</p>
         <p data-en>Yes — every website project includes one year of hosting and domain, plus one year of free maintenance. From year two an annual renewal applies; see the Services page for rates.</p>
       </div>
     </div>
     <div class="faq-item">
-      <button class="faq-q"><span data-sw>Mnafanya kazi remote au on-site tu?</span><span data-en>Do you only work on-site, or remotely too?</span><span class="plus">+</span></button>
+      <button type="button" class="faq-q"><span data-sw>Mnafanya kazi remote au on-site tu?</span><span data-en>Do you only work on-site, or remotely too?</span><span class="plus">+</span></button>
       <div class="faq-a">
         <p data-sw>Zote mbili. Huduma za IT support tunaweza kufanya on-site (Dar es Salaam) au remote kwa maeneo mengine ya Tanzania.</p>
         <p data-en>Both. IT support can be delivered on-site in Dar es Salaam or remotely for clients elsewhere in Tanzania.</p>
       </div>
     </div>
     <div class="faq-item">
-      <button class="faq-q"><span data-sw>Naweza kuweka Wi-Fi hotspot kwenye duka au jengo langu?</span><span data-en>Can I host a Wi-Fi hotspot at my shop or building?</span><span class="plus">+</span></button>
+      <button type="button" class="faq-q"><span data-sw>Naweza kuweka Wi-Fi hotspot kwenye duka au jengo langu?</span><span data-en>Can I host a Wi-Fi hotspot at my shop or building?</span><span class="plus">+</span></button>
       <div class="faq-a">
         <p data-sw>Ndiyo. Kupitia mfumo wetu wa ushirikiano wa 70/30, sisi tunaweka na kusimamia vifaa na mfumo wa malipo, wewe unapata sehemu ya mapato. Wasiliana nasi tuangalie eneo lako.</p>
         <p data-en>Yes. Through our 50/50 revenue-sharing model, we install and manage the equipment and billing, and you earn a share of revenue. Contact us and we'll assess your location.</p>
       </div>
     </div>
     <div class="faq-item">
-      <button class="faq-q"><span data-sw>Malipo yanafanyikaje?</span><span data-en>How does payment work?</span><span class="plus">+</span></button>
+      <button type="button" class="faq-q"><span data-sw>Malipo yanafanyikaje?</span><span data-en>How does payment work?</span><span class="plus">+</span></button>
       <div class="faq-a">
         <p data-sw>Tunatumia mfumo wa awamu tatu: asilimia 30 kuanza mradi,asilimia 40 kukamilisha na asilimia 30 ukabidhi kazi ya mwisho.</p>
         <p data-en>We use a three-part payment plan: 30% to start the project, 40% to complete and 30% to final delivery.</p>
       </div>
     </div>
     <div class="faq-item">
-      <button class="faq-q"><span data-sw>Naanzaje kufanya kazi na DamyGaso Tech?</span><span data-en>How do I get started with DamyGaso Tech?</span><span class="plus">+</span></button>
+      <button type="button" class="faq-q"><span data-sw>Naanzaje kufanya kazi na DamyGaso Tech?</span><span data-en>How do I get started with DamyGaso Tech?</span><span class="plus">+</span></button>
       <div class="faq-a">
         <p data-sw>Jaza fomu ya "Book yours now" kwenye ukurasa wa Huduma, au tuma ujumbe WhatsApp — tutakujibu ndani ya masaa machache.</p>
         <p data-en>Fill the "Book yours now" form on the Services page, or message us on WhatsApp — we'll reply within hours.</p>
@@ -638,12 +642,14 @@
 </section>
 
 <!-- ===== FOOTER ===== -->
+</main>
+
 <footer class="site-footer">
   <div class="container">
     <div class="footer-grid">
       <div class="footer-brand">
         <div class="brand" style="margin-bottom:14px;">
-          <img src="assets/images/logo-white.webp" alt="DamyGaso Tech" width="38" height="38" style="height:38px;">
+          <img src="assets/images/logo-white-80.webp" alt="DamyGaso Tech" width="38" height="38" loading="lazy" decoding="async" style="height:38px;">
           <span class="brand-word">DAMYGASO TECH</span>
         </div>
         <p data-sw>DamyGaso Tech Solutions Limited — Technology, Digital Commerce &amp; Enterprise Solutions, Tanzania nzima.</p>
@@ -712,7 +718,7 @@
   <svg width="28" height="28" viewBox="0 0 24 24" fill="#fff"><path d="M12.04 2C6.58 2 2.13 6.45 2.13 11.91c0 1.72.45 3.39 1.3 4.86L2 22l5.36-1.4a9.9 9.9 0 0 0 4.68 1.19h.01c5.46 0 9.9-4.45 9.9-9.91 0-2.65-1.03-5.14-2.9-7.01A9.85 9.85 0 0 0 12.04 2zm0 18.13h-.01a8.2 8.2 0 0 1-4.2-1.15l-.3-.18-3.12.82.83-3.04-.2-.31a8.17 8.17 0 0 1-1.26-4.36c0-4.53 3.69-8.22 8.24-8.22 2.2 0 4.27.86 5.82 2.41a8.15 8.15 0 0 1 2.41 5.82c0 4.53-3.7 8.21-8.21 8.21zm4.5-6.16c-.25-.12-1.47-.72-1.7-.81-.23-.08-.39-.12-.56.13-.17.24-.64.81-.78.97-.14.17-.29.19-.53.06-.25-.12-1.04-.38-1.98-1.22-.73-.65-1.23-1.46-1.37-1.7-.14-.25-.02-.38.11-.51.11-.11.25-.29.37-.43.12-.15.16-.25.24-.42.08-.16.04-.31-.02-.43-.06-.12-.56-1.35-.77-1.85-.2-.48-.41-.42-.56-.43h-.48c-.16 0-.43.06-.66.31-.23.25-.86.84-.86 2.05 0 1.21.88 2.38 1 2.54.12.17 1.74 2.65 4.21 3.72.59.25 1.05.4 1.41.52.59.19 1.13.16 1.56.1.48-.07 1.47-.6 1.68-1.18.2-.58.2-1.08.14-1.18-.06-.1-.23-.16-.48-.28z"/></svg>
 </a>
 
-<script src="assets/script.js"></script>
+<script src="assets/script.js" defer></script>
 <script>document.getElementById('year').textContent = new Date().getFullYear();</script>
 </body>
 </html>

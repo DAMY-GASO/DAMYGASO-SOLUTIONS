@@ -46,7 +46,10 @@
       var btns = document.querySelectorAll("[data-lang-btn]");
       for (var i = 0; i < btns.length; i++) {
         var btn = btns[i];
-        btn.classList.toggle("active", btn.getAttribute("data-lang-btn") === lang);
+        var isActive = btn.getAttribute("data-lang-btn") === lang;
+        btn.classList.toggle("active", isActive);
+        btn.setAttribute("aria-pressed", isActive ? "true" : "false");
+        if (!btn.hasAttribute("type")) btn.setAttribute("type", "button");
         btn.addEventListener("click", function () {
           var target = this.getAttribute("data-lang-btn");
           var url = new URL(window.location.href);
@@ -80,36 +83,53 @@
     var backdrop = document.querySelector(".offcanvas-backdrop");
     var closeBtn = document.querySelector(".offcanvas-close");
 
+    function setMenuState(open) {
+      if (!burger || !offcanvas) return;
+      burger.classList.toggle("is-open", open);
+      offcanvas.classList.toggle("is-open", open);
+      if (backdrop) backdrop.classList.toggle("is-open", open);
+      document.body.style.overflow = open ? "hidden" : "";
+      burger.setAttribute("aria-expanded", open ? "true" : "false");
+      burger.setAttribute("aria-label", open ? (lang === "en" ? "Close menu" : "Funga menyu") : (lang === "en" ? "Open menu" : "Fungua menyu"));
+      if ("inert" in offcanvas) offcanvas.inert = !open;
+      offcanvas.setAttribute("aria-hidden", open ? "false" : "true");
+    }
     function openMenu() {
-      burger.classList.add("is-open");
-      offcanvas.classList.add("is-open");
-      backdrop.classList.add("is-open");
-      document.body.style.overflow = "hidden";
-      burger.setAttribute("aria-expanded", "true");
+      setMenuState(true);
+      if (closeBtn) closeBtn.focus();
     }
-    function closeMenu() {
-      burger.classList.remove("is-open");
-      offcanvas.classList.remove("is-open");
-      backdrop.classList.remove("is-open");
-      document.body.style.overflow = "";
-      if (burger) burger.setAttribute("aria-expanded", "false");
+    function closeMenu(returnFocus) {
+      var wasOpen = offcanvas && offcanvas.classList.contains("is-open");
+      setMenuState(false);
+      if (returnFocus === true && wasOpen && burger) burger.focus();
     }
-    if (burger) {
+    if (burger && offcanvas) {
+      setMenuState(false);
       burger.addEventListener("click", function () {
-        offcanvas.classList.contains("is-open") ? closeMenu() : openMenu();
+        offcanvas.classList.contains("is-open") ? closeMenu(true) : openMenu();
       });
+      if (closeBtn) closeBtn.addEventListener("click", function () { closeMenu(true); });
+      if (backdrop) backdrop.addEventListener("click", function () { closeMenu(true); });
+
+      // keep keyboard focus inside the open menu
+      offcanvas.addEventListener("keydown", function (e) {
+        if (e.key !== "Tab") return;
+        var f = offcanvas.querySelectorAll("a[href], button:not([disabled]), select, input");
+        if (!f.length) return;
+        var first = f[0], last = f[f.length - 1];
+        if (e.shiftKey && document.activeElement === first) { e.preventDefault(); last.focus(); }
+        else if (!e.shiftKey && document.activeElement === last) { e.preventDefault(); first.focus(); }
+      });
+
+      var menuLinks = offcanvas.querySelectorAll("nav a");
+      for (var m = 0; m < menuLinks.length; m++) {
+        menuLinks[m].addEventListener("click", function () { closeMenu(false); });
+      }
     }
-    if (closeBtn) closeBtn.addEventListener("click", closeMenu);
-    if (backdrop) backdrop.addEventListener("click", closeMenu);
 
     document.addEventListener("keydown", function (e) {
-      if (e.key === "Escape" && offcanvas && offcanvas.classList.contains("is-open")) closeMenu();
+      if (e.key === "Escape" && offcanvas && offcanvas.classList.contains("is-open")) closeMenu(true);
     });
-
-    var navLinks = document.querySelectorAll(".offcanvas nav a");
-    for (var i = 0; i < navLinks.length; i++) {
-      navLinks[i].addEventListener("click", closeMenu);
-    }
 
     /* ---------- Active nav link ---------- */
     var current = window.location.pathname.split("/").pop() || "index.html";
@@ -119,24 +139,36 @@
       var href = (a.getAttribute("href") || "").split("?")[0];
       if (href === current || (current === "" && href === "index.html")) {
         a.classList.add("active");
+        a.setAttribute("aria-current", "page");
       }
     }
 
     /* ---------- FAQ accordion ---------- */
     var faqItems = document.querySelectorAll(".faq-item");
-    for (var i = 0; i < faqItems.length; i++) {
-      var item = faqItems[i];
-      var q = item.querySelector(".faq-q");
-      if (!q) continue;
-      q.addEventListener("click", function () {
-        var parent = this.closest(".faq-item");
-        var wasOpen = parent.classList.contains("is-open");
-        var allItems = document.querySelectorAll(".faq-item");
-        for (var j = 0; j < allItems.length; j++) {
-          allItems[j].classList.remove("is-open");
+    function syncFaq(item) {
+      var btn = item.querySelector(".faq-q");
+      if (btn) btn.setAttribute("aria-expanded", item.classList.contains("is-open") ? "true" : "false");
+    }
+    for (var fi = 0; fi < faqItems.length; fi++) {
+      (function (item, n) {
+        var q = item.querySelector(".faq-q");
+        if (!q) return;                       // <details> items need no script
+        var ans = item.querySelector(".faq-a");
+        if (ans) {
+          if (!ans.id) ans.id = "faq-a-" + n;
+          q.setAttribute("aria-controls", ans.id);
         }
-        if (!wasOpen) parent.classList.add("is-open");
-      });
+        if (!q.hasAttribute("type")) q.setAttribute("type", "button");
+        syncFaq(item);
+        q.addEventListener("click", function () {
+          var wasOpen = item.classList.contains("is-open");
+          for (var j = 0; j < faqItems.length; j++) {
+            faqItems[j].classList.remove("is-open");
+            syncFaq(faqItems[j]);
+          }
+          if (!wasOpen) { item.classList.add("is-open"); syncFaq(item); }
+        });
+      })(faqItems[fi], fi);
     }
 
     /* ---------- Scroll reveal ---------- */
@@ -171,7 +203,7 @@
         var get = function (n) {
           var els = this.querySelectorAll("[name='" + n + "']");
           for (var i = 0; i < els.length; i++) {
-            if (els[i].offsetParent !== null) return (els[i].value || "").trim();
+            if (!els[i].disabled) return (els[i].value || "").trim();
           }
           return els.length ? (els[0].value || "").trim() : "";
         }.bind(this);
@@ -194,6 +226,7 @@
         var waLink = "https://wa.me/" + waNumber + "?text=" + encodeURIComponent(waMessage);
 
         if (successBox) {
+          successBox.setAttribute("role", "status");
           successBox.classList.add("is-visible");
           successBox.scrollIntoView({ behavior: "smooth", block: "center" });
         }
@@ -253,18 +286,36 @@
     toTop.addEventListener("click", function () { window.scrollTo({ top: 0, behavior: "smooth" }); });
     document.body.appendChild(toTop);
 
-    var ticking = false;
+    // Layout numbers are cached and refreshed only when the page size changes,
+    // so the scroll handler never forces a synchronous reflow.
+    var maxScroll = 0, viewH = 0, ticking = false;
+    function measure() {
+      viewH = window.innerHeight;
+      maxScroll = Math.max(document.documentElement.scrollHeight - viewH, 0);
+    }
     function onScroll() {
-      var y = window.scrollY || document.documentElement.scrollTop;
-      var max = document.documentElement.scrollHeight - window.innerHeight;
-      bar.style.transform = "scaleX(" + (max > 0 ? Math.min(y / max, 1) : 0) + ")";
+      var y = window.pageYOffset;
+      bar.style.transform = "scaleX(" + (maxScroll > 0 ? Math.min(y / maxScroll, 1) : 0) + ")";
       if (header) header.classList.toggle("scrolled", y > 8);
       toTop.classList.toggle("show", y > 600);
       ticking = false;
     }
-    window.addEventListener("scroll", function () {
+    function requestUpdate() {
       if (!ticking) { ticking = true; window.requestAnimationFrame(onScroll); }
+    }
+    window.addEventListener("scroll", requestUpdate, { passive: true });
+    window.addEventListener("resize", function () {
+      window.requestAnimationFrame(function () { measure(); onScroll(); });
     }, { passive: true });
-    onScroll();
+    window.addEventListener("load", function () {
+      window.requestAnimationFrame(function () { measure(); onScroll(); });
+    });
+    if ("ResizeObserver" in window) {
+      new ResizeObserver(function () {
+        window.requestAnimationFrame(function () { measure(); onScroll(); });
+      }).observe(document.body);
+    }
+    // first measurement happens in a frame, after the browser has laid the page out
+    window.requestAnimationFrame(function () { measure(); onScroll(); });
   });
 })();
