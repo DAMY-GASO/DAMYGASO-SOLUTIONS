@@ -31,10 +31,20 @@
 <link rel="apple-touch-icon" href="assets/images/logo-180.webp">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@600;700&family=Manrope:wght@400;600;700&display=swap" media="print" onload="this.media='all'">
-<noscript><link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@600;700&family=Manrope:wght@400;600;700&display=swap"></noscript>
+
+<!-- FONTI: Upakiaji wa kawaida + display=swap (badala ya media=print) -->
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@600;700&family=Manrope:wght@400;600;700&display=swap">
+
+<!-- PRELOAD: Fonti muhimu kwa LCP ya maandishi (H1) -->
+<!-- Kumbuka: URL hii ni ya mfano. Ibainishe kutoka DevTools > Network > Font -->
+<link rel="preload" as="font" type="font/woff2" 
+      href="https://fonts.gstatic.com/s/spacegrotesk/v16/V8mDoQDjQSkFtoMM3T6r8E7mPbF4Cw.woff2" crossorigin>
+
+<!-- PRELOAD: Picha ya LCP (badala ya logo) -->
+<link rel="preload" as="image" href="assets/images/cyber.webp" type="image/webp" fetchpriority="high">
+
 <meta name="theme-color" content="#003366">
-<link rel="preload" as="image" href="assets/images/logo-80.webp" type="image/webp" fetchpriority="high">
+<link rel="preload" as="image" href="assets/images/logo-80.webp" type="image/webp">
 <link rel="stylesheet" href="assets/style.css">
 <script type="application/ld+json">
 {
@@ -282,7 +292,8 @@
     <div class="grid grid-3">
       <div class="card reveal">
         <div class="pillar-card-img">
-          <img src="./assets/images/cyber.webp" alt="IT Support, Network & Cybersecurity - DamyGaso Tech" loading="lazy" decoding="async">
+          <!-- PICHA YA LCP: imeondolewa loading="lazy", imeongezwa fetchpriority="high" -->
+          <img src="./assets/images/cyber.webp" alt="IT Support, Network & Cybersecurity - DamyGaso Tech" width="800" height="500" fetchpriority="high" decoding="async">
         </div>
         <h3 data-sw>IT Support, Network &amp; Cybersecurity</h3>
         <h3 data-en>IT Support, Network &amp; Cybersecurity</h3>
@@ -330,7 +341,7 @@
 
       <div class="card reveal">
         <div class="pillar-card-img">
-          <img src="./assets/images/design.webp" alt="Graphics, Branding & Printing - DamyGaso Tech" loading="lazy" decoding="async">
+          <img src="./assets/images/design.webp" alt="Graphics, Branding & Printing - DamyGaso Tech" width="800" height="500" loading="lazy" decoding="async">
         </div>
         <h3 data-sw>Graphics, Branding &amp; Printing</h3>
         <h3 data-en>Graphics, Branding &amp; Printing</h3>
