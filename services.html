@@ -35,6 +35,10 @@
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@500;600;700&family=Manrope:wght@400;500;600;700;800&family=IBM+Plex+Mono:wght@400;500&display=swap">
 <meta name="theme-color" content="#003366">
+
+<!-- ===== PRELOAD LCP IMAGE (CYBER.WEBP) ===== -->
+<link rel="preload" as="image" href="assets/images/cyber.webp" type="image/webp" fetchpriority="high">
+
 <link rel="stylesheet" href="assets/style.css">
 
 <script type="application/ld+json">
@@ -77,7 +81,7 @@
   <header class="site-header">
   <div class="header-inner">
     <a href="index.html" class="brand">
-      <img src="assets/images/logo.webp" alt="DamyGaso Tech Solutions Limited logo" width="38" height="38">
+      <img src="assets/images/logo.webp" alt="DamyGaso Tech Solutions Limited logo" width="38" height="38" fetchpriority="high" decoding="async">
       <div class="brand-text">
         <span class="brand-word">DAMYGASO TECH SOLUTIONS</span>
         <span class="brand-slogan">ELEVATING TECH BEYOND LIMITS</span>
@@ -125,7 +129,7 @@
 <div class="offcanvas-backdrop"></div>
 <aside class="offcanvas">
   <div class="offcanvas-top">
-    <img src="assets/images/logo-white.webp" alt="DamyGaso Tech" width="34" height="34" style="height:34px">
+    <img src="assets/images/logo-white.webp" alt="DamyGaso Tech" width="34" height="34" style="height:34px" loading="lazy" decoding="async">
     <button class="offcanvas-close" aria-label="Funga menyu">&times;</button>
   </div>
 
@@ -188,7 +192,8 @@
       <p class="lede" style="margin-inline:auto; text-align:center;" data-en>We design, deploy and safeguard your IT environment so operations run without interruption — on-site in Dar es Salaam or remotely across Tanzania.</p>
     </div>
     <div class="card">
-      <img src="assets/images/cyber.webp" alt="IT Support, Network and Cybersecurity" class="service-card-img" loading="lazy" decoding="async">
+      <!-- LCP IMAGE: fetchpriority="high", no loading="lazy", with dimensions -->
+      <img src="assets/images/cyber.webp" alt="IT Support, Network and Cybersecurity" class="service-card-img" width="800" height="500" fetchpriority="high" decoding="async">
       <h3 style="text-align:center;" data-sw>Huduma zinazojumuishwa</h3><h3 style="text-align:center;" data-en>What's included</h3>
       <ul class="service-list" style="list-style:none; padding:0; margin-top:12px; display:grid; grid-template-columns:1fr 1fr; gap:10px;">
         <li>✔ <span data-sw>On-site &amp; Remote IT Support</span><span data-en>On-site &amp; Remote IT Support</span></li>
@@ -220,7 +225,7 @@
       <p class="lede" style="margin-inline:auto; text-align:center;" data-en>Brand identity that sticks — crafted with professional tools (Photoshop, InDesign, Illustrator, Premiere, Media Encoder) — all the way to large-format printing.</p>
     </div>
     <div class="card">
-      <img src="assets/images/design.webp" alt="Graphics, Branding and Printing" class="service-card-img" loading="lazy" decoding="async">
+      <img src="assets/images/design.webp" alt="Graphics, Branding and Printing" class="service-card-img" width="800" height="500" loading="lazy" decoding="async">
       <h3 style="text-align:center;" data-sw>Tunachofanya</h3><h3 style="text-align:center;" data-en>What we do</h3>
       <ul class="service-list" style="list-style:none; padding:0; margin-top:12px; display:grid; grid-template-columns:1fr 1fr; gap:10px;">
         <li>✔ <span data-sw>Branding Identity (Logo, Brand Guidelines, Letterhead, Business Cards)</span><span data-en>Branding Identity (Logo, Brand Guidelines, Letterheads, Business Cards)</span></li>
@@ -253,7 +258,7 @@
       <p class="lede" style="margin-inline:auto; text-align:center;" data-en>We build fast, secure digital platforms — fully SEO-optimized websites, web apps, marketplaces and custom systems, with a full year of hosting and domain included for websites.</p>
     </div>
     <div class="card">
-      <img src="assets/images/sokomkononi.webp" alt="Web, Mobile App and Custom Software Development" class="service-card-img" loading="lazy" decoding="async">
+      <img src="assets/images/sokomkononi.webp" alt="Web, Mobile App and Custom Software Development" class="service-card-img" width="800" height="500" loading="lazy" decoding="async">
       <h3 style="text-align:center;" data-sw>Tunachojenga</h3><h3 style="text-align:center;" data-en>What we build</h3>
       <ul class="service-list" style="list-style:none; padding:0; margin-top:12px; display:grid; grid-template-columns:1fr 1fr; gap:10px;">
         <li>✔ <span data-sw>Tovuti ya Kampuni</span><span data-en>Company Website</span></li>
@@ -287,7 +292,7 @@
       <p class="lede" style="margin-inline:auto; text-align:center;" data-en>Through madukapoa, we connect major wholesalers in commercial hubs such as Kariakoo, Dar es Salaam directly with retailers across the regions — with bulk ordering, transparent pricing and organized regional freight.</p>
     </div>
     <div class="card">
-      <img src="assets/images/madukapoa.webp" alt="madukapoa B2B Wholesale and Logistics" class="service-card-img" loading="lazy" decoding="async">
+      <img src="assets/images/madukapoa.webp" alt="madukapoa B2B Wholesale and Logistics" class="service-card-img" width="800" height="500" loading="lazy" decoding="async">
       <h3 style="text-align:center;" data-sw>Unachopata</h3><h3 style="text-align:center;" data-en>What you get</h3>
       <ul class="service-list" style="list-style:none; padding:0; margin-top:12px; display:grid; grid-template-columns:1fr 1fr; gap:10px;">
         <li>✔ <span data-sw>Oda za jumla (bulk ordering) kidijitali</span><span data-en>Digital bulk ordering</span></li>
@@ -317,7 +322,7 @@
       <p class="lede" style="margin-inline:auto; text-align:center;" data-en>Own a shop, hostel or commercial building? We install and manage prepaid Wi-Fi at your location, and you earn a share of the revenue.</p>
     </div>
     <div class="card">
-      <img src="assets/images/portal.webp" alt="Commercial Wi-Fi Hotspot Network" class="service-card-img" loading="lazy" decoding="async">
+      <img src="assets/images/portal.webp" alt="Commercial Wi-Fi Hotspot Network" class="service-card-img" width="800" height="500" loading="lazy" decoding="async">
       <h3 style="text-align:center;" data-sw>Unachopata</h3><h3 style="text-align:center;" data-en>What you get</h3>
       <ul class="service-list" style="list-style:none; padding:0; margin-top:12px; display:grid; grid-template-columns:1fr 1fr; gap:10px;">
         <li>✔ <span data-sw>Ushirikiano wa mapato 70/30</span><span data-en>70/30 revenue-sharing partnership</span></li>
@@ -402,7 +407,7 @@
     <div class="footer-grid">
       <div class="footer-brand">
         <div class="brand" style="margin-bottom:14px;">
-          <img src="assets/images/logo-white.webp" alt="DamyGaso Tech" width="38" height="38" style="height:38px;">
+          <img src="assets/images/logo-white.webp" alt="DamyGaso Tech" width="38" height="38" style="height:38px;" loading="lazy" decoding="async">
           <span class="brand-word">DAMYGASO TECH</span>
         </div>
         <p data-sw>DamyGaso Tech Solutions Limited — Technology, Digital Commerce &amp; Enterprise Solutions, Tanzania nzima.</p>
