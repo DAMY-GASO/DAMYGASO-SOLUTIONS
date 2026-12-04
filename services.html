@@ -33,12 +33,11 @@
 <link rel="icon" href="assets/images/favicon.webp" type="image/webp">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@500;600;700&family=Manrope:wght@400;500;600;700;800&family=IBM+Plex+Mono:wght@400;500&display=swap">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@600;700&family=Manrope:wght@400;600;700&display=swap" media="print" onload="this.media='all'">
+<noscript><link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@600;700&family=Manrope:wght@400;600;700&display=swap"></noscript>
 <meta name="theme-color" content="#003366">
-
-<!-- ===== PRELOAD LCP IMAGE (CYBER.WEBP) ===== -->
-<link rel="preload" as="image" href="assets/images/cyber.webp" type="image/webp" fetchpriority="high">
-
+<link rel="preload" as="image" href="images/services.webp" type="image/webp" fetchpriority="high">
+<link rel="preload" as="image" href="assets/images/logo-80.webp" type="image/webp" fetchpriority="high">
 <link rel="stylesheet" href="assets/style.css">
 
 <script type="application/ld+json">
@@ -76,19 +75,20 @@
 </script>
 </head>
 <body>
+<a class="skip-link" href="#main"><span data-sw>Ruka hadi maudhui</span><span data-en>Skip to content</span></a>
 
  <!-- ===== HEADER ===== -->
   <header class="site-header">
   <div class="header-inner">
     <a href="index.html" class="brand">
-      <img src="assets/images/logo.webp" alt="DamyGaso Tech Solutions Limited logo" width="38" height="38" fetchpriority="high" decoding="async">
+      <img src="assets/images/logo-80.webp" alt="DamyGaso Tech Solutions Limited logo" width="40" height="40" fetchpriority="high" decoding="async">
       <div class="brand-text">
         <span class="brand-word">DAMYGASO TECH SOLUTIONS</span>
         <span class="brand-slogan">ELEVATING TECH BEYOND LIMITS</span>
       </div>
     </a>
 
-    <nav class="nav-desktop">
+    <nav class="nav-desktop" aria-label="Main navigation">
       <ul>
         <li class="has-dropdown"><a href="index.html" aria-haspopup="true" aria-expanded="false"><span data-sw>Nyumbani</span><span data-en>Home</span><svg class="caret" width="10" height="10" viewBox="0 0 12 12" aria-hidden="true"><path d="M2 4l4 4 4-4" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg></a>
           <ul class="dropdown"><li><a href="index.html#about-us"><span data-sw>Sisi ni Nani</span><span data-en>Who We Are</span></a></li><li><a href="index.html#core-services"><span data-sw>Huduma Zetu Kuu</span><span data-en>Core Services</span></a></li><li><a href="index.html#ecosystem"><span data-sw>Mfumo wa Kidijitali</span><span data-en>Digital Ecosystem</span></a></li><li><a href="index.html#why-us"><span data-sw>Kwa Nini Sisi</span><span data-en>Why Partner With Us</span></a></li><li><a href="index.html#approach"><span data-sw>Mchakato Wetu</span><span data-en>Our Approach</span></a></li><li><a href="index.html#track-record"><span data-sw>Uzoefu Wetu</span><span data-en>Track Record</span></a></li><li><a href="index.html#testimonials"><span data-sw>Wateja Wanasemaje</span><span data-en>What Clients Say</span></a></li><li><a href="index.html#faqs"><span data-sw>Maswali ya Kawaida</span><span data-en>FAQs</span></a></li></ul>
@@ -110,13 +110,13 @@
         </li>
       </ul>
 
-      <div class="lang-toggle-desktop">
-        <button data-lang-btn="sw" class="lang-btn active">SW</button>
-        <button data-lang-btn="en" class="lang-btn">EN</button>
+      <div class="lang-toggle-desktop" role="group" aria-label="Language / Lugha">
+        <button type="button" data-lang-btn="sw" class="lang-btn active" aria-label="Kiswahili" lang="sw">SW</button>
+        <button type="button" data-lang-btn="en" class="lang-btn" aria-label="English" lang="en">EN</button>
       </div>
     </nav>
 
-    <button class="hamburger" aria-label="Fungua menyu">
+    <button type="button" class="hamburger" aria-label="Fungua menyu" aria-expanded="false" aria-controls="offcanvas">
       <span></span>
       <span></span>
       <span></span>
@@ -126,14 +126,14 @@
 
 
 <!-- ===== OFFCANVAS MENU ===== -->
-<div class="offcanvas-backdrop"></div>
-<aside class="offcanvas">
+<div class="offcanvas-backdrop" aria-hidden="true"></div>
+<aside class="offcanvas" id="offcanvas" role="dialog" aria-modal="true" aria-label="Menu">
   <div class="offcanvas-top">
-    <img src="assets/images/logo-white.webp" alt="DamyGaso Tech" width="34" height="34" style="height:34px" loading="lazy" decoding="async">
-    <button class="offcanvas-close" aria-label="Funga menyu">&times;</button>
+    <img src="assets/images/logo-white-80.webp" alt="DamyGaso Tech" width="34" height="34" loading="lazy" decoding="async" style="height:34px">
+    <button type="button" class="offcanvas-close" aria-label="Funga menyu"><span aria-hidden="true">&times;</span></button>
   </div>
 
-  <nav>
+  <nav aria-label="Mobile navigation">
     <ul>
       <li><a href="index.html"><span data-sw>Nyumbani</span><span data-en>Home</span></a></li>
       <li><a href="services.html"><span data-sw>Huduma Zetu</span><span data-en>Our Services</span></a></li>
@@ -148,8 +148,8 @@
 
   <div class="offcanvas-actions">
     <div class="lang-slider" role="group" aria-label="Language / Lugha">
-      <button type="button" data-lang-btn="sw" class="lang-btn active">SW</button>
-      <button type="button" data-lang-btn="en" class="lang-btn">EN</button>
+      <button type="button" data-lang-btn="sw" class="lang-btn active" aria-label="Kiswahili" lang="sw">SW</button>
+      <button type="button" data-lang-btn="en" class="lang-btn" aria-label="English" lang="en">EN</button>
     </div>
   </div>
 
@@ -166,9 +166,11 @@
 </aside>
 
 
-<main>
+<main id="main" tabindex="-1">
 <section class="page-hero" style="--hero-img:url('images/services.webp')">
   <div class="container">
+    <p class="eyebrow" style="color:#8FC1FF; justify-content:center;" data-sw>HUDUMA ZETU</p>
+    <p class="eyebrow" style="color:#8FC1FF; justify-content:center;" data-en>OUR SERVICES</p>
     <h1 style="text-align:center;">
     <span data-sw>Huduma tano, mshirika mmoja wa kuaminika</span>
     <span data-en>Five services, one trusted partner</span>
@@ -190,8 +192,7 @@
       <p class="lede" style="margin-inline:auto; text-align:center;" data-en>We design, deploy and safeguard your IT environment so operations run without interruption — on-site in Dar es Salaam or remotely across Tanzania.</p>
     </div>
     <div class="card">
-      <!-- LCP IMAGE: fetchpriority="high", no loading="lazy", with dimensions -->
-      <img src="assets/images/cyber.webp" alt="IT Support, Network and Cybersecurity" class="service-card-img" width="800" height="500" fetchpriority="high" decoding="async">
+      <img src="assets/images/cyber.webp" alt="IT Support, Network and Cybersecurity" class="service-card-img" loading="lazy" decoding="async">
       <h3 style="text-align:center;" data-sw>Huduma zinazojumuishwa</h3><h3 style="text-align:center;" data-en>What's included</h3>
       <ul class="service-list" style="list-style:none; padding:0; margin-top:12px; display:grid; grid-template-columns:1fr 1fr; gap:10px;">
         <li>✔ <span data-sw>On-site &amp; Remote IT Support</span><span data-en>On-site &amp; Remote IT Support</span></li>
@@ -223,7 +224,7 @@
       <p class="lede" style="margin-inline:auto; text-align:center;" data-en>Brand identity that sticks — crafted with professional tools (Photoshop, InDesign, Illustrator, Premiere, Media Encoder) — all the way to large-format printing.</p>
     </div>
     <div class="card">
-      <img src="assets/images/design.webp" alt="Graphics, Branding and Printing" class="service-card-img" width="800" height="500" loading="lazy" decoding="async">
+      <img src="assets/images/design.webp" alt="Graphics, Branding and Printing" class="service-card-img" loading="lazy" decoding="async">
       <h3 style="text-align:center;" data-sw>Tunachofanya</h3><h3 style="text-align:center;" data-en>What we do</h3>
       <ul class="service-list" style="list-style:none; padding:0; margin-top:12px; display:grid; grid-template-columns:1fr 1fr; gap:10px;">
         <li>✔ <span data-sw>Branding Identity (Logo, Brand Guidelines, Letterhead, Business Cards)</span><span data-en>Branding Identity (Logo, Brand Guidelines, Letterheads, Business Cards)</span></li>
@@ -256,7 +257,7 @@
       <p class="lede" style="margin-inline:auto; text-align:center;" data-en>We build fast, secure digital platforms — fully SEO-optimized websites, web apps, marketplaces and custom systems, with a full year of hosting and domain included for websites.</p>
     </div>
     <div class="card">
-      <img src="assets/images/sokomkononi.webp" alt="Web, Mobile App and Custom Software Development" class="service-card-img" width="800" height="500" loading="lazy" decoding="async">
+      <img src="assets/images/sokomkononi-800.webp" srcset="assets/images/sokomkononi-400.webp 400w, assets/images/sokomkononi-800.webp 800w" sizes="(max-width:719px) 92vw, 400px" width="800" height="450" alt="Web, Mobile App and Custom Software Development" class="service-card-img" loading="lazy" decoding="async">
       <h3 style="text-align:center;" data-sw>Tunachojenga</h3><h3 style="text-align:center;" data-en>What we build</h3>
       <ul class="service-list" style="list-style:none; padding:0; margin-top:12px; display:grid; grid-template-columns:1fr 1fr; gap:10px;">
         <li>✔ <span data-sw>Tovuti ya Kampuni</span><span data-en>Company Website</span></li>
@@ -290,7 +291,7 @@
       <p class="lede" style="margin-inline:auto; text-align:center;" data-en>Through madukapoa, we connect major wholesalers in commercial hubs such as Kariakoo, Dar es Salaam directly with retailers across the regions — with bulk ordering, transparent pricing and organized regional freight.</p>
     </div>
     <div class="card">
-      <img src="assets/images/madukapoa.webp" alt="madukapoa B2B Wholesale and Logistics" class="service-card-img" width="800" height="500" loading="lazy" decoding="async">
+      <img src="assets/images/madukapoa.webp" alt="madukapoa B2B Wholesale and Logistics" class="service-card-img" loading="lazy" decoding="async">
       <h3 style="text-align:center;" data-sw>Unachopata</h3><h3 style="text-align:center;" data-en>What you get</h3>
       <ul class="service-list" style="list-style:none; padding:0; margin-top:12px; display:grid; grid-template-columns:1fr 1fr; gap:10px;">
         <li>✔ <span data-sw>Oda za jumla (bulk ordering) kidijitali</span><span data-en>Digital bulk ordering</span></li>
@@ -320,7 +321,7 @@
       <p class="lede" style="margin-inline:auto; text-align:center;" data-en>Own a shop, hostel or commercial building? We install and manage prepaid Wi-Fi at your location, and you earn a share of the revenue.</p>
     </div>
     <div class="card">
-      <img src="assets/images/portal.webp" alt="Commercial Wi-Fi Hotspot Network" class="service-card-img" width="800" height="500" loading="lazy" decoding="async">
+      <img src="assets/images/portal.webp" alt="Commercial Wi-Fi Hotspot Network" class="service-card-img" loading="lazy" decoding="async">
       <h3 style="text-align:center;" data-sw>Unachopata</h3><h3 style="text-align:center;" data-en>What you get</h3>
       <ul class="service-list" style="list-style:none; padding:0; margin-top:12px; display:grid; grid-template-columns:1fr 1fr; gap:10px;">
         <li>✔ <span data-sw>Ushirikiano wa mapato 70/30</span><span data-en>70/30 revenue-sharing partnership</span></li>
@@ -354,21 +355,21 @@
         <span data-sw>✔ Asante! WhatsApp imefunguka na ombi lako likiwa tayari. Bonyeza "Send" ili ututumie.</span>
         <span data-en>✔ Thank you! WhatsApp has opened with your request ready. Press "Send" to deliver it.</span>
       </div>
-      <form id="booking-form">
+      <form id="booking-form" data-demo-form>
         <div class="grid grid-2">
           <div class="field">
-            <label data-sw>Jina Kamili</label><label data-en>Full Name</label>
-            <input type="text" name="name" required placeholder="Mfano: Asha Juma">
+            <label for="bk-name" data-sw>Jina Kamili</label><label for="bk-name" data-en>Full Name</label>
+            <input id="bk-name" type="text" name="name" required autocomplete="name" placeholder="Mfano: Asha Juma">
           </div>
           <div class="field">
-            <label data-sw>Namba ya Simu / WhatsApp</label><label data-en>Phone / WhatsApp Number</label>
-            <input type="tel" name="phone" required placeholder="07XX XXX XXX">
+            <label for="bk-phone" data-sw>Namba ya Simu / WhatsApp</label><label for="bk-phone" data-en>Phone / WhatsApp Number</label>
+            <input id="bk-phone" type="tel" name="phone" required autocomplete="tel" placeholder="07XX XXX XXX">
           </div>
         </div>
         <div class="field">
-          <label data-sw>Barua Pepe</label><label data-en>Email</label>
+          <label for="bk-email" data-sw>Barua Pepe</label><label for="bk-email" data-en>Email</label>
           <span class="hint">(optional)</span>
-          <input type="email" name="email" placeholder="jina@mfano.com">
+          <input id="bk-email" type="email" name="email" autocomplete="email" placeholder="jina@mfano.com">
         </div>
         <div class="field">
           <label for="bk-service" data-sw>Huduma Unayohitaji</label><label for="bk-service" data-en>Service You Need</label>
@@ -382,8 +383,8 @@
           </select>
         </div>
         <div class="field">
-          <label data-sw>Eleza Mahitaji Yako</label><label data-en>Tell Us About Your Project</label>
-          <textarea name="details" required placeholder="Mfano: Nahitaji tovuti ya kampuni yenye ukurasa wa huduma na fomu ya mawasiliano..."></textarea>
+          <label for="bk-details" data-sw>Eleza Mahitaji Yako</label><label for="bk-details" data-en>Tell Us About Your Project</label>
+          <textarea id="bk-details" name="details" required placeholder="Mfano: Nahitaji tovuti ya kampuni yenye ukurasa wa huduma na fomu ya mawasiliano..."></textarea>
         </div>
         <div class="checkbox-row" style="margin-bottom:24px;">
           <input type="checkbox" id="agree" required>
@@ -405,7 +406,7 @@
     <div class="footer-grid">
       <div class="footer-brand">
         <div class="brand" style="margin-bottom:14px;">
-          <img src="assets/images/logo-white.webp" alt="DamyGaso Tech" width="38" height="38" style="height:38px;" loading="lazy" decoding="async">
+          <img src="assets/images/logo-white-80.webp" alt="DamyGaso Tech" width="38" height="38" loading="lazy" decoding="async" style="height:38px;">
           <span class="brand-word">DAMYGASO TECH</span>
         </div>
         <p data-sw>DamyGaso Tech Solutions Limited — Technology, Digital Commerce &amp; Enterprise Solutions, Tanzania nzima.</p>
@@ -464,7 +465,7 @@
   <svg width="28" height="28" viewBox="0 0 24 24" fill="#fff"><path d="M12.04 2C6.58 2 2.13 6.45 2.13 11.91c0 1.72.45 3.39 1.3 4.86L2 22l5.36-1.4a9.9 9.9 0 0 0 4.68 1.19h.01c5.46 0 9.9-4.45 9.9-9.91 0-2.65-1.03-5.14-2.9-7.01A9.85 9.85 0 0 0 12.04 2zm0 18.13h-.01a8.2 8.2 0 0 1-4.2-1.15l-.3-.18-3.12.82.83-3.04-.2-.31a8.17 8.17 0 0 1-1.26-4.36c0-4.53 3.69-8.22 8.24-8.22 2.2 0 4.27.86 5.82 2.41a8.15 8.15 0 0 1 2.41 5.82c0 4.53-3.7 8.21-8.21 8.21zm4.5-6.16c-.25-.12-1.47-.72-1.7-.81-.23-.08-.39-.12-.56.13-.17.24-.64.81-.78.97-.14.17-.29.19-.53.06-.25-.12-1.04-.38-1.98-1.22-.73-.65-1.23-1.46-1.37-1.7-.14-.25-.02-.38.11-.51.11-.11.25-.29.37-.43.12-.15.16-.25.24-.42.08-.16.04-.31-.02-.43-.06-.12-.56-1.35-.77-1.85-.2-.48-.41-.42-.56-.43h-.48c-.16 0-.43.06-.66.31-.23.25-.86.84-.86 2.05 0 1.21.88 2.38 1 2.54.12.17 1.74 2.65 4.21 3.72.59.25 1.05.4 1.41.52.59.19 1.13.16 1.56.1.48-.07 1.47-.6 1.68-1.18.2-.58.2-1.08.14-1.18-.06-.1-.23-.16-.48-.28z"/></svg>
 </a>
 
-<script src="assets/script.js"></script>
+<script src="assets/script.js" defer></script>
 <script>document.getElementById('year').textContent = new Date().getFullYear();</script>
 <script>
 (function(){
