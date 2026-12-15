@@ -214,12 +214,13 @@
         var service = get("service");
         var details = get("details") || get("message");
 
-        var lines = ["Habari Damygaso Tech, naomba huduma:"];
-        if (name) lines.push("Jina: " + name);
-        if (phone) lines.push("Simu: " + phone);
+        var en = lang === "en";
+        var lines = [en ? "Hello DamyGaso Tech, I would like to request a service:" : "Habari Damygaso Tech, naomba huduma:"];
+        if (name) lines.push((en ? "Name: " : "Jina: ") + name);
+        if (phone) lines.push((en ? "Phone: " : "Simu: ") + phone);
         if (email) lines.push("Email: " + email);
-        if (service) lines.push("Huduma: " + service);
-        if (details) lines.push("Maelezo: " + details);
+        if (service) lines.push((en ? "Service: " : "Huduma: ") + service);
+        if (details) lines.push((en ? "Details: " : "Maelezo: ") + details);
         var waMessage = lines.join("\n");
 
         var waNumber = "255743322107";
