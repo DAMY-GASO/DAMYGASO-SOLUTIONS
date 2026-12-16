@@ -497,27 +497,74 @@ main:focus{outline:none}
   .hero-photo-frame{aspect-ratio:1/1}
 }
 
-/* ---- Inner-page hero blends into the page; footer matches it ----
-   --hero-fade-to is the colour of the section right after the hero
-   (all inner pages start on white). Override per page if that changes. */
-.page-hero{
-  --hero-fade-to:var(--paper);
-  --hero-fade:110px;
-  min-height:clamp(240px,30vw,320px);
-  padding:64px 0 calc(var(--hero-fade) + 4px);
-}
-.page-hero::before{opacity:.6}
-.page-hero::after{
-  background:
-    linear-gradient(180deg,transparent calc(100% - var(--hero-fade)),var(--hero-fade-to) 100%),
-    linear-gradient(180deg,rgba(0,31,63,.42) 0%,rgba(0,31,63,.78) 75%);
-}
-@media (max-width:640px){
-  .page-hero{--hero-fade:90px;min-height:240px;padding:52px 0 calc(var(--hero-fade) + 4px)}
-}
+/* ---- Footer matches the page edges ---- */
 .site-footer{
   position:relative;z-index:1;
   margin-top:-28px;padding-top:92px;
   border-radius:28px 28px 0 0;
   background:linear-gradient(180deg,var(--navy) 0%,var(--navy-deep) 180px);
+}
+
+/* ---- Inner-page hero: light blue, same family as the homepage hero ----
+   Ends on --paper so it melts into the first section (no hard edge). */
+.page-hero{
+  --hero-fade:64px;
+  background:linear-gradient(180deg,var(--sky-tint) 0%,var(--sky-tint-2) 55%,var(--paper) 100%);
+  color:var(--ink);
+  min-height:clamp(240px,30vw,320px);
+  padding:64px 0 calc(var(--hero-fade) + 8px);
+}
+.page-hero::before{
+  opacity:.45;
+  -webkit-mask-image:linear-gradient(180deg,#000 0%,#000 40%,transparent 100%);
+  mask-image:linear-gradient(180deg,#000 0%,#000 40%,transparent 100%);
+}
+.page-hero::after{
+  background:radial-gradient(ellipse at 50% 45%,rgba(244,249,255,.92) 0%,rgba(244,249,255,.7) 60%,rgba(244,249,255,.4) 100%);
+}
+.page-hero h1{color:var(--navy-deep)}
+.page-hero p{color:#3d4f63}
+.page-hero .eyebrow{color:var(--sky-text) !important}
+.page-hero .btn-primary{background-color:var(--navy) !important;color:#fff !important;border-color:var(--navy) !important}
+.page-hero .btn-primary:hover{background-color:var(--navy-deep) !important;color:#fff !important}
+.page-hero .btn-outline{border-color:var(--navy);color:var(--navy)}
+.page-hero .btn-outline:hover{background:var(--navy);color:#fff}
+.page-hero a:focus-visible{outline-color:var(--navy)}
+.page-hero .price-jump a{box-shadow:0 4px 14px rgba(0,31,63,.12);border:1px solid var(--line)}
+.page-hero .price-jump a:hover{box-shadow:0 8px 20px rgba(0,31,63,.18)}
+.page-hero .price-jump a.pj-accent{border-color:var(--sky)}
+.page-hero .seg.on-dark{background:#fff;border-color:var(--line)}
+.page-hero .seg.on-dark a{color:var(--navy)}
+.page-hero .seg.on-dark a.on{background:var(--navy);color:#fff}
+@media (max-width:640px){
+  .page-hero{--hero-fade:48px;min-height:240px;padding:52px 0 calc(var(--hero-fade) + 8px)}
+}
+
+/* ---- Landing page: dark bands fade in and out instead of cutting ---- */
+.expand{
+  background:linear-gradient(180deg,var(--paper) 0,var(--navy-deep) 110px,var(--navy-deep) calc(100% - 110px),var(--paper) 100%);
+  padding-bottom:150px;
+}
+.expand-head{padding-top:150px}
+.academy-band{
+  background:linear-gradient(180deg,var(--paper) 0,var(--navy-deep) 80px,var(--navy-deep) calc(100% - 80px),var(--paper) 100%);
+  padding:110px 0;
+}
+@media (max-width:640px){
+  .expand{background:linear-gradient(180deg,var(--paper) 0,var(--navy-deep) 70px,var(--navy-deep) calc(100% - 70px),var(--paper) 100%);padding-bottom:100px}
+  .expand-head{padding-top:100px}
+  .academy-band{background:linear-gradient(180deg,var(--paper) 0,var(--navy-deep) 60px,var(--navy-deep) calc(100% - 60px),var(--paper) 100%);padding:80px 0}
+}
+
+/* ---- Eyebrow labels removed everywhere (headings carry the meaning).
+   To bring them back, delete the rule below. ---- */
+.eyebrow{display:none !important}
+
+/* ---- Pills (Tech Academy topics): clear bold outline so they don't look like they float ---- */
+.pill{
+  display:inline-flex;align-items:center;
+  background:#fff;color:var(--navy);
+  border:2px solid var(--navy);border-radius:12px;
+  padding:9px 18px;
+  font-family:var(--font-body);font-weight:700;font-size:.9rem;line-height:1.2;
 }
