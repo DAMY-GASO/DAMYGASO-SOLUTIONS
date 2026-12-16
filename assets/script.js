@@ -320,3 +320,76 @@
     window.requestAnimationFrame(function () { measure(); onScroll(); });
   });
 })();
+/* ---------- DamyGaso Tech Academy: loader + coming soon overlay ---------- */
+(function () {
+  "use strict";
+  document.addEventListener("DOMContentLoaded", function () {
+    var triggers = document.querySelectorAll("[data-academy]");
+    if (!triggers.length) return;
+    var en = document.documentElement.getAttribute("data-lang") === "en";
+    var T = function (sw, e) { return '<span data-sw>' + sw + '</span><span data-en>' + e + '</span>'; };
+    var topics = [["Misingi ya Kompyuta","Computer Fundamentals"],["Video Editing","Video Editing"],["Designing","Design"],["Networking","Networking"],["Programming","Programming"],["Security","Security"]];
+    var chips = topics.map(function (t) { return "<span>" + T(t[0], t[1]) + "</span>"; }).join("");
+    var wa = "https://wa.me/255743322107?text=" + encodeURIComponent(en
+      ? "Hello DamyGaso Tech, please notify me when DamyGaso Tech Academy opens. I am interested in: "
+      : "Habari DamyGaso Tech, nijulishe DamyGaso Tech Academy itakapofunguliwa. Nina nia ya kujifunza: ");
+    var corp = "https://wa.me/255743322107?text=" + encodeURIComponent(en
+      ? "Hello DamyGaso Tech, I would like staff training at our office. Company: "
+      : "Habari DamyGaso Tech, naomba mafunzo ya wafanyakazi kwenye ofisi yetu. Kampuni: ");
+    var ov = document.createElement("div");
+    ov.className = "ac-overlay";
+    ov.setAttribute("role", "dialog");
+    ov.setAttribute("aria-modal", "true");
+    ov.setAttribute("aria-label", "DamyGaso Tech Academy");
+    ov.innerHTML =
+      '<div class="ac-card">' +
+      '<button type="button" class="ac-close" aria-label="' + (en ? "Close" : "Funga") + '">&times;</button>' +
+      '<img class="ac-logo" src="assets/images/logo-white-80.webp" alt="" width="64" height="64" onerror="this.style.display=\'none\'">' +
+      '<div class="ac-loading" role="status"><h2>DamyGaso Tech Academy</h2>' +
+      '<p>' + T("Inaandaa mafunzo ya teknolojia...", "Preparing technology training...") + '</p><div class="ac-bar"><i></i></div></div>' +
+      '<div class="ac-soon"><p class="eyebrow" style="justify-content:center;color:#8FC1FF">DAMYGASO TECH ACADEMY</p>' +
+      '<div class="ac-big">' + T("Inakuja hivi karibuni", "Coming soon") + '</div>' +
+      '<p>' + T("Academy ya watu binafsi inaandaliwa. Mada za kwanza:", "The public Academy is being prepared. First topics:") + '</p>' +
+      '<div class="ac-chips">' + chips + '</div>' +
+      '<p class="ac-note">' + T("Mafunzo kwa kampuni yanapatikana sasa: tunakuja ofisini kwako.", "Company training is available now: we come to your office.") + '</p>' +
+      '<div class="ac-actions"><a class="btn btn-primary" href="' + corp + '" target="_blank" rel="noopener">' + T("Omba mafunzo kwa kampuni yako", "Request training for your company") + '</a>' +
+      '<a class="btn btn-outline" href="' + wa + '" target="_blank" rel="noopener">' + T("Nijulishe itakapofunguliwa", "Notify me when it opens") + '</a>' +
+      '<button type="button" class="btn btn-outline ac-dismiss">' + T("Funga", "Close") + '</button></div></div></div>';
+    document.body.appendChild(ov);
+
+    var timer = null, last = null, reduce = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+    var closeBtn = ov.querySelector(".ac-close");
+    function open(e) {
+      if (e) e.preventDefault();
+      last = document.activeElement;
+      ov.setAttribute("data-phase", reduce ? "soon" : "load");
+      ov.classList.add("is-open");
+      document.body.style.overflow = "hidden";
+      closeBtn.focus();
+      clearTimeout(timer);
+      if (!reduce) timer = setTimeout(function () { ov.setAttribute("data-phase", "soon"); }, 2500);
+    }
+    function close() {
+      clearTimeout(timer);
+      ov.classList.remove("is-open");
+      document.body.style.overflow = "";
+      if (last && last.focus) last.focus();
+    }
+    for (var i = 0; i < triggers.length; i++) triggers[i].addEventListener("click", open);
+    closeBtn.addEventListener("click", close);
+    ov.querySelector(".ac-dismiss").addEventListener("click", close);
+    ov.addEventListener("click", function (e) { if (e.target === ov) close(); });
+    document.addEventListener("keydown", function (e) {
+      if (!ov.classList.contains("is-open")) return;
+      if (e.key === "Escape") { close(); return; }
+      if (e.key === "Tab") {
+        var f = ov.querySelectorAll("a[href], button");
+        var vis = []; for (var k = 0; k < f.length; k++) if (f[k].offsetParent !== null) vis.push(f[k]);
+        if (!vis.length) return;
+        var first = vis[0], lastEl = vis[vis.length - 1];
+        if (e.shiftKey && document.activeElement === first) { e.preventDefault(); lastEl.focus(); }
+        else if (!e.shiftKey && document.activeElement === lastEl) { e.preventDefault(); first.focus(); }
+      }
+    });
+  });
+})();
