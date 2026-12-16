@@ -568,3 +568,22 @@ main:focus{outline:none}
   padding:9px 18px;
   font-family:var(--font-body);font-weight:700;font-size:.9rem;line-height:1.2;
 }
+
+/* ---- Testimonials: logo / photo slot (replaces the initials avatar) ----
+   Replace the .testi-avatar-ph span with an <img>. Add class "is-photo" for a round photo. */
+.testi-avatar{width:56px;height:56px;flex:none;border-radius:14px;background:#fff;border:1.5px dashed var(--line);display:flex;align-items:center;justify-content:center;overflow:hidden}
+.testi-avatar img{width:100%;height:100%;object-fit:contain;padding:6px;display:block}
+.testi-avatar:has(img){border-style:solid}
+.testi-avatar.is-photo{border-radius:50%}
+.testi-avatar.is-photo img{object-fit:cover;padding:0}
+.testi-avatar-ph{display:flex;color:var(--slate)}
+
+/* ---- Hero: guaranteed fade to page colour on every screen size ---- */
+.page-hero::after{
+  background:
+    linear-gradient(180deg,transparent calc(100% - var(--hero-fade) - 24px),var(--paper) 100%),
+    radial-gradient(ellipse at 50% 45%,rgba(244,249,255,.92) 0%,rgba(244,249,255,.7) 60%,rgba(244,249,255,.4) 100%);
+}
+@media (max-width:640px){
+  .page-hero{--hero-fade:72px;padding-bottom:calc(var(--hero-fade) + 8px)}
+}
