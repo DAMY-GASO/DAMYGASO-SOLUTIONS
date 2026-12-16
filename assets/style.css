@@ -489,3 +489,35 @@ main:focus{outline:none}
 .tr-card h3{margin-bottom:6px}.tr-card .tr-meta{font-weight:700;font-size:.85rem;color:var(--sky-text);margin:0 0 12px}
 .tr-card .pk-list{margin-bottom:18px}
 .btn-outline-light{background:transparent !important;color:#fff !important;border:1.5px solid rgba(255,255,255,.6) !important}.academy-cta{display:flex;flex-wrap:wrap;gap:12px}
+
+/* ---- Home hero photo: keep a balanced width/height on laptop ---- */
+@media(min-width:900px){
+  .hero-inner{grid-template-columns:minmax(0,1.1fr) minmax(0,.9fr)}
+  .hero-photo{max-width:440px}
+  .hero-photo-frame{aspect-ratio:1/1}
+}
+
+/* ---- Inner-page hero blends into the page; footer matches it ----
+   --hero-fade-to is the colour of the section right after the hero
+   (all inner pages start on white). Override per page if that changes. */
+.page-hero{
+  --hero-fade-to:var(--paper);
+  --hero-fade:110px;
+  min-height:clamp(240px,30vw,320px);
+  padding:64px 0 calc(var(--hero-fade) + 4px);
+}
+.page-hero::before{opacity:.6}
+.page-hero::after{
+  background:
+    linear-gradient(180deg,transparent calc(100% - var(--hero-fade)),var(--hero-fade-to) 100%),
+    linear-gradient(180deg,rgba(0,31,63,.42) 0%,rgba(0,31,63,.78) 75%);
+}
+@media (max-width:640px){
+  .page-hero{--hero-fade:90px;min-height:240px;padding:52px 0 calc(var(--hero-fade) + 4px)}
+}
+.site-footer{
+  position:relative;z-index:1;
+  margin-top:-28px;padding-top:92px;
+  border-radius:28px 28px 0 0;
+  background:linear-gradient(180deg,var(--navy) 0%,var(--navy-deep) 180px);
+}
