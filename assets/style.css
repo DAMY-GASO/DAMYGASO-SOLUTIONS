@@ -751,3 +751,7 @@ table.price-table th{font-size:.88rem;font-weight:700}
 .team-join div[style*="flex"]{margin-top:16px !important}
 .team-join .team-photo-plus{grid-row:1/span 8}
 .team-grid>.team-join{row-gap:0}
+
+/* ---- Team: skill chips ---- */
+.team-skills{display:flex;flex-wrap:wrap;gap:6px;justify-content:center;margin-top:14px}
+.team-skills span{font-size:.8rem;font-weight:600;padding:4px 10px;border-radius:6px;background:var(--sky-tint);color:var(--navy)}

@@ -238,6 +238,48 @@
       });
     }
 
+    /* ---------- Careers: application form -> WhatsApp ---------- */
+    var roleLinks = document.querySelectorAll("[data-role]");
+    for (var r = 0; r < roleLinks.length; r++) {
+      roleLinks[r].addEventListener("click", function () {
+        var key = this.getAttribute("data-role");
+        var opts = document.querySelectorAll("form[data-job-form] select[name='role'] option");
+        for (var o = 0; o < opts.length; o++) {
+          if (opts[o].getAttribute("data-key") === key) opts[o].selected = true;
+        }
+      });
+    }
+    var jobForms = document.querySelectorAll("form[data-job-form]");
+    for (var jf = 0; jf < jobForms.length; jf++) {
+      jobForms[jf].addEventListener("submit", function (e) {
+        e.preventDefault();
+        var form = this;
+        var successBox = form.parentElement.querySelector(".form-success");
+        var pick = function (n) {
+          var els = form.querySelectorAll("[name='" + n + "']");
+          for (var i = 0; i < els.length; i++) { if (!els[i].disabled) return (els[i].value || "").trim(); }
+          return "";
+        };
+        var en = lang === "en";
+        var lines = [en ? "Hello DamyGaso Tech, I would like us to partner." : "Habari DamyGaso Tech, ningependa tushirikiane."];
+        if (pick("role")) lines.push((en ? "Partnership on: " : "Ushirikiano kwenye: ") + pick("role"));
+        if (pick("type")) lines.push((en ? "Type: " : "Aina: ") + pick("type"));
+        if (pick("name")) lines.push((en ? "Name: " : "Jina: ") + pick("name"));
+        if (pick("phone")) lines.push((en ? "Phone: " : "Simu: ") + pick("phone"));
+        if (pick("email")) lines.push("Email: " + pick("email"));
+        if (pick("link")) lines.push("Portfolio: " + pick("link"));
+        if (pick("message")) lines.push((en ? "What I bring: " : "Ninacholeta: ") + pick("message"));
+        var waLink = "https://wa.me/255743322107?text=" + encodeURIComponent(lines.join("\n"));
+        if (successBox) {
+          successBox.setAttribute("role", "status");
+          successBox.classList.add("is-visible");
+          successBox.scrollIntoView({ behavior: "smooth", block: "center" });
+        }
+        form.reset();
+        window.open(waLink, "_blank");
+      });
+    }
+
     /* ---------- Desktop dropdowns (hover/focus via CSS; tap support for touch screens) ---------- */
     var dropdowns = document.querySelectorAll(".has-dropdown");
     function closeDropdowns(except) {
