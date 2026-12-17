@@ -370,7 +370,7 @@
     if (!triggers.length) return;
     var en = document.documentElement.getAttribute("data-lang") === "en";
     var T = function (sw, e) { return '<span data-sw>' + sw + '</span><span data-en>' + e + '</span>'; };
-    var topics = [["Misingi ya Kompyuta","Computer Fundamentals"],["Video Editing","Video Editing"],["Designing","Design"],["Networking","Networking"],["Programming","Programming"],["Security","Security"]];
+    var topics = [["Misingi ya Teknolojia ya Computer","Computer Technology Fundamentals"],["Video Editing","Video Editing"],["Ujuzi wa Ofisi","Office Skills"],["Content Creation","Content Creation"],["Graphic Designing","Graphic Design"],["Database","Database"],["Networking","Networking"],["Web na Software","Web and Software"],["Security","Security"]];
     var chips = topics.map(function (t) { return "<span>" + T(t[0], t[1]) + "</span>"; }).join("");
     var wa = "https://wa.me/255743322107?text=" + encodeURIComponent(en
       ? "Hello DamyGaso Tech, please notify me when DamyGaso Tech Academy opens. I am interested in: "
