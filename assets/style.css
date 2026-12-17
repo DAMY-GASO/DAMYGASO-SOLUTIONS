@@ -587,3 +587,146 @@ main:focus{outline:none}
 @media (max-width:640px){
   .page-hero{--hero-fade:72px;padding-bottom:calc(var(--hero-fade) + 8px)}
 }
+
+/* =========================================================
+   v5 - refinement pass
+   Solid colours (no fade gradients), one type pairing, flatter cards,
+   consistent corner radius, no decorative motion.
+   ========================================================= */
+:root{
+  --font-display:'Schibsted Grotesk',system-ui,-apple-system,'Segoe UI',sans-serif;
+  --font-body:'Figtree',system-ui,-apple-system,'Segoe UI',sans-serif;
+  --font-mono:var(--font-body);
+  --radius-sm:6px;--radius-md:10px;--radius-lg:12px;--radius-btn:8px;
+  --shadow-sm:none;
+  --shadow-md:0 4px 16px rgba(0,31,63,.08);
+  --shadow-lg:0 14px 36px rgba(0,31,63,.14);
+}
+body{font-size:1.02rem;line-height:1.65}
+h1,h2,h3,h4{letter-spacing:-.015em;font-weight:700}
+h1{font-weight:800}
+.brand-slogan{font-family:ui-monospace,SFMono-Regular,Menlo,Consolas,monospace}
+
+/* ---- Buttons: no lift, no shadow, one radius ---- */
+.btn,.btn-ghost,.work-link,.team-portfolio-link,.pz-cta,.price-jump a,.hero-chips a,.seg,.seg a{border-radius:var(--radius-btn)}
+.btn:hover,.btn-primary:hover,.btn-outline:hover,.btn-ghost:hover,.work-link:hover,.team-portfolio-link:hover,.pz-cta:hover,.hero-chips a:hover{transform:none;box-shadow:none}
+.btn-primary,.btn-primary:hover{box-shadow:none}
+.btn:active{transform:none}
+
+/* ---- Hero: one flat colour, left aligned ---- */
+.hero{background:var(--sky-tint-2);padding:64px 0 72px;border-bottom:1px solid var(--line)}
+.hero::before,.hero::after,.signal-path{display:none !important}
+.hero-inner>div>div[style*="text-align"]{text-align:left !important}
+.hero-cta{justify-content:flex-start}
+.hero-photo-frame{box-shadow:none;border:1px solid var(--line);border-radius:var(--radius-lg)}
+.hero-photo-frame figcaption{background:rgba(0,31,63,.78);padding:12px 16px}
+.hero-photo-frame img{animation:none !important}
+.hero .node-card{animation:none}
+.hero-stats .stat b{font-size:1.6rem}
+
+/* ---- Trust strip sits below the hero instead of overlapping it ---- */
+.trust-strip,.pz-trust{margin-top:0;padding:32px 0 0}
+.trust-grid,.pz-trust-list{box-shadow:none;border-radius:var(--radius-lg)}
+
+/* ---- Dark bands: solid colour with clean edges (no blurry fades) ---- */
+.expand,.academy-band{background:var(--navy-deep)}
+.expand{padding:0 0 72px}
+.expand-head{padding:72px 24px 32px}
+.academy-band{padding:64px 0}
+@media (max-width:640px){
+  .expand,.academy-band{background:var(--navy-deep)}
+  .expand{padding-bottom:56px}
+  .expand-head{padding-top:56px}
+  .academy-band{padding:52px 0}
+}
+.expand-frame{max-width:var(--container);margin-inline:auto;border-radius:var(--radius-lg);animation:none !important;clip-path:none !important;transform:none !important}
+@media (max-width:1240px){.expand-frame{border-radius:0}}
+.design-img img,.work-img img{animation:none !important;clip-path:none !important;transform:none !important}
+
+/* ---- Inner page heroes: flat tint, no image wash ---- */
+.page-hero{background:var(--sky-tint);color:var(--ink);min-height:0;padding:64px 0 56px;border-bottom:1px solid var(--line)}
+.page-hero::before,.page-hero::after{display:none !important}
+@media (max-width:640px){.page-hero{padding:48px 0 40px;min-height:0}}
+
+/* ---- Cards: flat, bordered, no hover lift ---- */
+.card,.work-card,.design-card,.pz-card,.pk-card,.sc-card,.tr-card,.care-mini,.testi-card,.path-tile,.form-card,.pz-step,.pz-ren-item,.pz-wifi,.price-table-wrap{box-shadow:none}
+.card:hover,.work-card:hover,.pz-card:hover,.path-tile:hover,.path-tile:focus-visible{transform:none;box-shadow:none;border-color:var(--navy)}
+.card,.work-card,.pz-card,.pk-card,.sc-card,.tr-card,.testi-card,.path-tile,.care-mini{border-radius:var(--radius-lg)}
+.card .ico,.node-card .ico,.trust-item .ico{border-radius:10px}
+.pz-card::before,.pz-renew::before{display:none}
+.pk-hl{transform:none;box-shadow:none}
+.pk-badge{border-radius:6px}
+.testi-card p{font-style:normal}
+.price-note{font-style:normal;border-radius:var(--radius-md)}
+
+/* ---- Gradient blocks become solid colour ---- */
+.cta-banner,.pz-includes,.pz-wifi-big,.pz-step-free{background:var(--navy-deep)}
+.pz-icon{background:var(--navy);box-shadow:none;border-radius:12px}
+.team-photo{background:var(--navy);box-shadow:none}
+.scroll-progress{background:var(--sky-text);height:2px}
+.site-footer{margin-top:0;padding-top:64px;border-radius:0;background:var(--navy-deep)}
+.site-header.scrolled{box-shadow:none}
+.site-header{background:#fff;backdrop-filter:none;-webkit-backdrop-filter:none}
+
+/* ---- Small labels: sentence case, body font ---- */
+.card .tag,.work-tag,.venture-tag,.quote-badge,.pz-badge,.ac-badge,.pill,.design-ph,.pz-from,.pz-wifi-label,.team-role,.crumbs,table.price-table th,.site-footer h3{text-transform:none;letter-spacing:0;font-family:var(--font-body)}
+.card .tag,.work-tag,.venture-tag,.quote-badge,.pz-badge,.ac-badge,.pill{border-radius:6px}
+table.price-table th{font-size:.88rem;font-weight:700}
+.site-footer h3{font-size:1rem;font-weight:700}
+.pz-amount small,.pz-step-tag{font-family:var(--font-body)}
+
+/* ---- Check marks drawn in CSS (replaces the text tick) ---- */
+.service-list li{position:relative;padding-left:26px}
+.service-list li::before{content:"";position:absolute;left:3px;top:.5em;width:11px;height:6px;border-left:2px solid var(--ok);border-bottom:2px solid var(--ok);transform:rotate(-45deg)}
+
+/* ---- Floating buttons: calm ---- */
+.wa-float{box-shadow:0 4px 14px rgba(0,0,0,.2)}
+.wa-float::after{display:none}
+.wa-float:hover{transform:none}
+.to-top{border-radius:10px;box-shadow:none}
+
+/* ---- Motion: only what answers a user action ---- */
+.reveal{opacity:1 !important;transform:none !important;transition:none !important}
+@keyframes floaty{0%,100%{transform:none}}
+
+/* =========================================================
+   v6 - photo heroes without fades, sections that connect
+   ========================================================= */
+
+/* ---- Inner page heroes: photo + one flat navy layer (no fade, no border) ---- */
+.page-hero{background:var(--navy-deep);color:#fff;border-bottom:0;min-height:clamp(260px,28vw,340px);padding:72px 0 80px;display:flex;align-items:center}
+.page-hero::before{display:block !important;opacity:1;-webkit-mask-image:none;mask-image:none;background:var(--hero-img,none) center/cover no-repeat}
+.page-hero::after{display:block !important;background:rgba(0,31,63,.80)}
+.page-hero h1{color:#fff}
+.page-hero p{color:rgba(255,255,255,.88)}
+.page-hero .crumbs,.page-hero .crumbs a{color:rgba(255,255,255,.85)}
+.page-hero .btn-primary{background-color:#fff !important;color:var(--navy-deep) !important;border-color:#fff !important}
+.page-hero .btn-primary:hover{background-color:var(--sky-tint) !important;color:var(--navy-deep) !important}
+.page-hero .btn-outline{border-color:rgba(255,255,255,.75);color:#fff}
+.page-hero .btn-outline:hover{background:#fff;color:var(--navy-deep)}
+.page-hero a:focus-visible{outline-color:#fff}
+.page-hero .price-jump a{border:0;box-shadow:none}
+.page-hero .price-jump a:hover{box-shadow:none}
+@media (max-width:640px){.page-hero{padding:56px 0 64px;min-height:240px}}
+
+/* content that starts under the hero overlaps it a little, so hero and page read as one */
+.trust-strip,.pz-trust{margin-top:-36px;padding:0;position:relative;z-index:3}
+.trust-grid,.pz-trust-list{box-shadow:var(--shadow-md)}
+.hero{border-bottom:0;padding-bottom:88px}
+.page-hero + section:not(.pz-trust){padding-top:64px}
+
+/* ---- Home: showcase section is light, the image frame carries it ---- */
+.expand{background:var(--sky-tint-2);padding:72px 0}
+.expand-head{padding:0 24px 32px}
+.expand-head h2{color:var(--navy-deep)}
+.expand-head p{color:var(--slate)}
+.expand-frame{max-width:var(--container);margin:0 auto;padding:0 24px;aspect-ratio:auto;max-height:none;overflow:visible}
+.expand-frame img{width:100%;height:auto;aspect-ratio:16/9;border-radius:var(--radius-lg);border:1px solid var(--line);background:#fff}
+@media (max-width:640px){.expand{padding:52px 0}.expand-frame{padding:0 18px}}
+.expand .btn-primary{background-color:var(--navy) !important;color:#fff !important;border-color:var(--navy) !important}
+
+/* ---- Home: academy call-out is an inset panel, not a full-width band ---- */
+.academy-band{background:transparent !important;padding:24px 0 72px}
+.academy-in{background:var(--navy-deep);border-radius:16px;padding:44px 40px}
+@media (max-width:640px){.academy-band{padding:8px 0 52px}.academy-in{padding:30px 22px}}
+.academy-cta .btn{flex:1 1 auto}

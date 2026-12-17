@@ -1,5 +1,5 @@
 /* =========================================================
-   DAMYGASO TECH — shared behaviour (optimised)
+   DAMYGASO TECH - shared behaviour (optimised)
    ========================================================= */
 (function () {
   "use strict";
