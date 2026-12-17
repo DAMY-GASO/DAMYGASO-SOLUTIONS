@@ -730,3 +730,24 @@ table.price-table th{font-size:.88rem;font-weight:700}
 .academy-in{background:var(--navy-deep);border-radius:16px;padding:44px 40px}
 @media (max-width:640px){.academy-band{padding:8px 0 52px}.academy-in{padding:30px 22px}}
 .academy-cta .btn{flex:1 1 auto}
+
+/* ---- Team: "join us" card ---- */
+.team-join{background:var(--sky-tint-2);border:1.5px dashed rgba(0,51,102,.35)}
+.team-photo-plus{font-size:2.6rem;font-weight:300;line-height:1;background:var(--sky-tint);color:var(--navy);border:1.5px dashed rgba(0,51,102,.35)}
+.team-grid>.team-join{flex:1 1 100%;max-width:100%;display:grid;grid-template-columns:104px 1fr;column-gap:32px;row-gap:2px;align-items:center;text-align:left;padding:28px 32px}
+.team-join .team-photo-plus{grid-row:1/-1;margin:0;width:104px;height:104px}
+.team-join>*:not(.team-photo){grid-column:2}
+.team-join h3{margin:0}
+.team-join .team-role{margin:0}
+.team-join p{max-width:62ch}
+@media (max-width:700px){
+  .team-grid>.team-join{display:block;text-align:center;padding:26px 22px}
+  .team-join .team-photo-plus{margin:0 auto 16px}
+  .team-join div[style*="flex"]{justify-content:center}
+}
+.team-grid>.team-join{align-content:center}
+.team-join .team-photo-plus{align-self:center}
+.team-join p[style]{margin-top:8px !important}
+.team-join div[style*="flex"]{margin-top:16px !important}
+.team-join .team-photo-plus{grid-row:1/span 8}
+.team-grid>.team-join{row-gap:0}
