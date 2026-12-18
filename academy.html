@@ -164,7 +164,6 @@
 <section id="kozi">
   <div class="container" style="max-width:850px;">
     <div class="section-head center">
-      <span class="ac-badge ac-badge-light"><span data-sw>Kundi la kwanza (pilot)</span><span data-en>First cohort (pilot)</span></span>
       <h2 style="font-size:2.2rem; margin:12px 0; text-align:center;"><span data-sw>Misingi ya Teknolojia ya Computer</span><span data-en>Computer Technology Fundamentals</span></h2>
       <p class="lede" style="margin-inline:auto; text-align:center;" data-sw>Kozi ya kuanzia ya Academy. Ukiimudu, unaweza kujifunza kingine chochote mwenyewe na kuchagua niche yako baadaye.</p>
     <p class="lede" style="margin-inline:auto; text-align:center;" data-en>The Academy starter course. Once you master it, you can learn anything else on your own and choose your niche later.</p>
@@ -303,7 +302,7 @@
         <div class="grid grid-2">
           <div class="field">
             <label for="ac-name" data-sw>Jina Kamili</label><label for="ac-name" data-en>Full Name</label>
-            <input id="ac-name" type="text" name="name" required autocomplete="name" placeholder="Mfano: Asha Juma">
+            <input id="ac-name" type="text" name="name" required autocomplete="name" placeholder="Mfano: Asha Juma" data-sw-ph="Mfano: Asha Juma" data-en-ph="Example: Asha Juma">
           </div>
           <div class="field">
             <label for="ac-phone" data-sw>Namba ya Simu / WhatsApp</label><label for="ac-phone" data-en>Phone / WhatsApp Number</label>
@@ -318,21 +317,21 @@
         <div class="field">
           <label for="ac-course" data-sw>Kozi</label><label for="ac-course" data-en>Course</label>
           <select id="ac-course" name="course" required>
-            <option value="Misingi ya Teknolojia ya Computer, kundi la kwanza (TZS 60,000)" data-sw-label="Misingi ya Teknolojia ya Computer, kundi la kwanza (TZS 60,000)" data-en-label="Computer Technology Fundamentals, first cohort (TZS 60,000)">Misingi ya Teknolojia ya Computer, kundi la kwanza (TZS 60,000) / Computer Technology Fundamentals, first cohort</option>
+            <option value="Misingi ya Teknolojia ya Computer, kundi la kwanza (TZS 60,000)" data-sw-label="Misingi ya Teknolojia ya Computer, kundi la kwanza (TZS 60,000)" data-en-label="Computer Technology Fundamentals, first cohort (TZS 60,000)">Misingi ya Teknolojia ya Computer, kundi la kwanza (TZS 60,000)</option>
           </select>
         </div>
         <div class="field">
           <label for="ac-level" data-sw>Unajua kutumia kompyuta kiasi gani?</label><label for="ac-level" data-en>How well do you use computers today?</label>
           <select id="ac-level" name="level" required>
-            <option value="">-- Chagua / Select --</option>
-            <option value="1" data-sw-label="Sijawahi kutumia kompyuta" data-en-label="I have never used a computer">Sijawahi kutumia kompyuta / I have never used a computer</option>
-            <option value="2" data-sw-label="Najua kidogo" data-en-label="I know a little">Najua kidogo / I know a little</option>
-            <option value="3" data-sw-label="Najua wastani" data-en-label="I know a fair amount">Najua wastani / I know a fair amount</option>
+            <option value="" data-sw-label="-- Chagua --" data-en-label="-- Select --">-- Chagua --</option>
+            <option value="1" data-sw-label="Sijawahi kutumia kompyuta" data-en-label="I have never used a computer">Sijawahi kutumia kompyuta</option>
+            <option value="2" data-sw-label="Najua kidogo" data-en-label="I know a little">Najua kidogo</option>
+            <option value="3" data-sw-label="Najua wastani" data-en-label="I know a fair amount">Najua wastani</option>
           </select>
         </div>
         <div class="field">
           <label for="ac-note" data-sw>Ujumbe au swali (si lazima)</label><label for="ac-note" data-en>Message or question (optional)</label>
-          <textarea id="ac-note" name="note" placeholder="Mfano: Nina laptop yangu / Napendelea vipindi vya jioni"></textarea>
+          <textarea id="ac-note" name="note" placeholder="Mfano: Nina laptop yangu / Napendelea vipindi vya jioni" data-sw-ph="Mfano: Nina laptop yangu / Napendelea vipindi vya jioni" data-en-ph="Example: I have my own laptop / I prefer evening sessions"></textarea>
         </div>
         <div class="checkbox-row" style="margin-bottom:24px;">
           <input type="checkbox" id="ac-agree" required>
@@ -438,6 +437,24 @@
     window.open('https://wa.me/255743322107?text='+encodeURIComponent(L.join('\n')),'_blank','noopener');
     var ok=document.getElementById('ac-success'); ok.classList.add('is-visible'); ok.scrollIntoView({behavior:'smooth',block:'center'}); f.reset();
   });
+})();
+</script>
+<script>
+/* Sync <option> text and placeholders with the active language (SW/EN) */
+(function(){
+  var root=document.documentElement;
+  function sync(){
+    var en=root.getAttribute('data-lang')==='en';
+    document.querySelectorAll('option[data-sw-label]').forEach(function(o){
+      o.textContent=o.getAttribute(en?'data-en-label':'data-sw-label');
+    });
+    document.querySelectorAll('[data-sw-ph]').forEach(function(el){
+      el.setAttribute('placeholder',el.getAttribute(en?'data-en-ph':'data-sw-ph'));
+    });
+  }
+  sync();
+  document.addEventListener('DOMContentLoaded',sync);
+  new MutationObserver(sync).observe(root,{attributes:true,attributeFilter:['data-lang']});
 })();
 </script>
 </body>
