@@ -755,3 +755,12 @@ table.price-table th{font-size:.88rem;font-weight:700}
 /* ---- Team: skill chips ---- */
 .team-skills{display:flex;flex-wrap:wrap;gap:6px;justify-content:center;margin-top:14px}
 .team-skills span{font-size:.8rem;font-weight:600;padding:4px 10px;border-radius:6px;background:var(--sky-tint);color:var(--navy)}
+
+
+/* ---- Scroll reveal: cards slide in from alternating sides (left, right, left...) ---- */
+@supports (overflow:clip){main{overflow-x:clip}}
+.rv-on .rv{opacity:0;transition:opacity .6s ease,translate .7s cubic-bezier(.2,.7,.2,1)}
+.rv-on .rv-l{translate:-56px 0}
+.rv-on .rv-r{translate:56px 0;transition-delay:.08s}
+.rv-on .rv.rv-in{opacity:1;translate:0 0}
+@media (prefers-reduced-motion:reduce){.rv-on .rv{opacity:1;translate:none;transition:none}}

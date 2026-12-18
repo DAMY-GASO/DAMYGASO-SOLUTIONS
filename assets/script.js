@@ -435,3 +435,29 @@
     });
   });
 })();
+
+
+/* ---- Scroll reveal: cards slide in from alternating sides ---- */
+(function () {
+  var main = document.querySelector('main');
+  if (!main || !('IntersectionObserver' in window)) return;
+  if (window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches) return;
+  var SEL = '.card, .tr-card, .form-card, .sc-card, .pk-card, .pz-card, .pz-ren-item, .path-tile, .testi-card, .care-mini, .team-card, .contact-card, .pay-item, .work-card, .design-card';
+  var els = [].slice.call(main.querySelectorAll(SEL)).filter(function (el) {
+    if (el.closest('.page-hero')) return false;
+    return !(el.parentElement && el.parentElement.closest(SEL));
+  });
+  if (!els.length) return;
+  document.documentElement.classList.add('rv-on');
+  els.forEach(function (el, i) { el.classList.add('rv', i % 2 === 0 ? 'rv-l' : 'rv-r'); });
+  var io = new IntersectionObserver(function (entries) {
+    entries.forEach(function (en) {
+      if (!en.isIntersecting) return;
+      var el = en.target;
+      io.unobserve(el);
+      el.classList.add('rv-in');
+      setTimeout(function () { el.classList.remove('rv', 'rv-l', 'rv-r', 'rv-in'); }, 1000);
+    });
+  }, { threshold: 0.12, rootMargin: '0px 0px -6% 0px' });
+  els.forEach(function (el) { io.observe(el); });
+})();
