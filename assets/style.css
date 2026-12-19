@@ -764,3 +764,54 @@ table.price-table th{font-size:.88rem;font-weight:700}
 .rv-on .rv-r{translate:56px 0;transition-delay:.08s}
 .rv-on .rv.rv-in{opacity:1;translate:0 0}
 @media (prefers-reduced-motion:reduce){.rv-on .rv{opacity:1;translate:none;transition:none}}
+
+
+/* =========================================================
+   v7 - the hero is a component of the page body
+   It no longer spans edge to edge as a separate band. It is a framed panel
+   inside the page container, so header / hero / content / footer read as one page.
+   Pages that set --hero-img on the section (about, academy) get a photo panel;
+   every other page gets a soft light panel.
+   ========================================================= */
+.page-hero{background:transparent;color:var(--ink);border:0;min-height:0;padding:28px 0 0;display:block;position:relative;overflow:visible}
+.page-hero::before,.page-hero::after{display:none !important}
+.page-hero > .container{
+  position:relative;isolation:isolate;overflow:hidden;
+  width:min(var(--container),calc(100% - 32px));max-width:none;margin-inline:auto;
+  padding:56px 32px;border-radius:var(--radius-lg);
+  background:linear-gradient(180deg,var(--sky-tint) 0%,var(--sky-tint-2) 100%);
+  border:1px solid var(--line);
+  display:flex;flex-direction:column;align-items:center;justify-content:center;
+}
+
+/* light panel (no photo) */
+.page-hero:not([style*="--hero-img"]) h1{color:var(--navy-deep)}
+.page-hero:not([style*="--hero-img"]) p{color:#3d4f63}
+.page-hero:not([style*="--hero-img"]) .eyebrow{color:var(--sky-text) !important}
+.page-hero:not([style*="--hero-img"]) .crumbs,.page-hero:not([style*="--hero-img"]) .crumbs a{color:var(--slate)}
+.page-hero:not([style*="--hero-img"]) .btn-primary{background-color:var(--navy) !important;color:#fff !important;border-color:var(--navy) !important}
+.page-hero:not([style*="--hero-img"]) .btn-primary:hover{background-color:var(--navy-deep) !important;color:#fff !important}
+.page-hero:not([style*="--hero-img"]) .btn-outline{border-color:var(--navy);color:var(--navy)}
+.page-hero:not([style*="--hero-img"]) .btn-outline:hover{background:var(--navy);color:#fff}
+.page-hero:not([style*="--hero-img"]) a:focus-visible{outline-color:var(--navy)}
+.page-hero:not([style*="--hero-img"]) .price-jump a{background:#fff;color:var(--navy);border:1px solid var(--line);box-shadow:none}
+.page-hero:not([style*="--hero-img"]) .price-jump a:hover{background:var(--sky-tint);border-color:var(--sky)}
+
+/* photo panel (about, academy) */
+.page-hero[style*="--hero-img"] > .container{background:var(--navy-deep);border-color:transparent;min-height:clamp(240px,26vw,320px)}
+.page-hero[style*="--hero-img"] > .container::before{content:"";position:absolute;inset:0;z-index:-2;background:var(--hero-img,none) center/cover no-repeat}
+.page-hero[style*="--hero-img"] > .container::after{content:"";position:absolute;inset:0;z-index:-1;background:rgba(0,31,63,.78)}
+.page-hero[style*="--hero-img"] h1{color:#fff}
+.page-hero[style*="--hero-img"] p{color:rgba(255,255,255,.9)}
+.page-hero[style*="--hero-img"] .eyebrow{color:#8FC1FF !important}
+
+/* the content right after the hero keeps a normal, shorter gap */
+.page-hero + section:not(.pz-trust){padding-top:48px}
+.page-hero + .pz-trust,.page-hero + .trust-strip{margin-top:24px}
+
+@media (max-width:640px){
+  .page-hero{padding-top:16px}
+  .page-hero > .container{width:calc(100% - 24px);padding:40px 20px;border-radius:18px}
+  .page-hero[style*="--hero-img"] > .container{min-height:220px}
+  .page-hero + section:not(.pz-trust){padding-top:36px}
+}
